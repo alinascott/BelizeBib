@@ -7,7 +7,8 @@
     "sync-data": "cp ../belizean-authors-bibliography-public.json src/data/bibliography.json",
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "check:data": "node scripts/check-data.mjs"
   },
   "dependencies": {
     "@fontsource-variable/rubik": "^5.3.1",
