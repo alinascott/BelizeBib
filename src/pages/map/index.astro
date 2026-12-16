@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Controls from '../../components/Controls.astro';
+import Results from '../../components/Results.astro';
+import MapPanel from '../../components/MapPanel.astro';
+import DataLoader from '../../components/DataLoader.astro';
+---
+<Base title="Map — Belizean Authors Bibliography" leaflet>
+<main id="main" class="wrap" style="padding-top:1.4rem">
+  <h2 class="type" style="font-size:1.8rem;margin:0 0 .3rem">Explore the map</h2>
+  <p class="lede" style="margin-bottom:1rem">See where works were published or what places they are about. Choose a pin to list its works below.</p>
+  <Controls />
+  <MapPanel />
+  <Results heading="Matching works" />
+</main>
+<DataLoader leaflet />
+</Base>

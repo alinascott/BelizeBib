@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { publishers, entries } from '../../lib/data';
+const base = import.meta.env.BASE_URL;
+
+const names: Record<string, string> = {
+  'amazon.com': 'Amazon', 'us.amazon.com': 'Amazon', 'amazon.co.uk': 'Amazon UK', 'amazon.com.au': 'Amazon Australia', 'amazon.in': 'Amazon India',
+  'abebooks.co.uk': 'AbeBooks UK', 'abebooks.com': 'AbeBooks', 'store.bookbaby.com': 'BookBaby', 'pastforward.org': 'Past Forward', 'indigo.ca': 'Indigo',
+  'books.apple.com': 'Apple Books', 'adlibris.com': 'Adlibris', 'bookscloud.io': 'Bookscloud', 'bookshop.org': 'Bookshop.org',
+};
+const store = (url: string) => { const h = new URL(url).hostname.replace(/^www\./, ''); return names[h] || h; };
+const isBuy = (l: any) => l.type === 'purchase' || /(^|\.)amazon\.|amzn\.|bookshop\.org$/i.test(new URL(l.url).hostname);
+const buy = entries
+  .map((e) => ({ e, links: (e.links || []).filter(isBuy) }))
+  .filter((x) => x.links.length)
+  .sort((a, b) => a.e.title.localeCompare(b.e.title));
+---
+<Base title="Publishers — Belizean Authors Bibliography">
+<main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
+  <h2 class="type" style="font-size:1.8rem;margin:0 0 .6rem">Publishers</h2>
+  <div class="tabs" role="tablist" aria-label="Publishers sections">
+    <button role="tab" id="tab-pub" aria-selected="true" aria-controls="panel-pub" type="button">Publishers</button>
+    <button role="tab" id="tab-buy" aria-selected="false" aria-controls="panel-buy" tabindex="-1" type="button">Buy online <span class="count">({buy.length})</span></button>
+  </div>
+
+  <div role="tabpanel" id="panel-pub" aria-labelledby="tab-pub">
+    <p class="muted">Publishers with at least one book or document in the bibliography (self-published works and archival journal articles are not listed here).</p>
+    <ul>{publishers.map((p) => <li style="margin:.4rem 0"><a href={`${base}publishers/${p.slug}/`}>{p.name}</a> <span class="muted">({p.list.length})</span></li>)}</ul>
+  </div>
+
+  <div role="tabpanel" id="panel-buy" aria-labelledby="tab-buy" hidden>
+    <p class="muted">Books in the bibliography that can be bought online, from Amazon and other sellers. Links go to the seller’s site and are for convenience only; many titles are also sold directly by their publishers or in local bookshops.</p>
+    <ol class="entries">
+      {buy.map(({ e, links }) => (
+        <li class="entry">
+          <h3 class="entry-title"><a href={`${base}works/${e.id}/`}>{e.title}</a></h3>
+          <p class="byline">{e.authors || 'Author not recorded'}</p>
+          <p class="meta">{[e.year_display, e.publisher].filter(Boolean).join(' · ') || 'Date not recorded'}</p>
+          <p class="buy-links">
+            {links.map((l: any) => (
+              <a class="btn small secondary" href={l.url} rel="noopener">Buy on {store(l.url)}{l.label && !/^(link|buy.*)$/i.test(l.label.trim()) && l.label.trim().toLowerCase() !== store(l.url).toLowerCase() ? ` (${l.label})` : ''}<span class="vh"> (opens external site)</span></a>
+            ))}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</main>
+<script is:inline>
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+    function show(tab, focus) {
+      tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+      if (focus) tab.focus();
+      history.replaceState(null, '', tab.id === 'tab-buy' ? '#buy' : location.pathname);
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { show(t); });
+      t.addEventListener('keydown', function (e) {
+        var j = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
+        if (j == null) return; e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+    if (location.hash === '#buy') show(document.getElementById('tab-buy'));
+  })();
+</script>
+</Base>

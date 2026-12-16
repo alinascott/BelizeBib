@@ -1,0 +1,14 @@
+---
+interface Props { leaflet?: boolean }
+const { leaflet = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+{leaflet && <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" is:inline></script>}
+<script is:inline define:vars={{ base }}>
+  fetch(base + 'data.json').then(function (r) { return r.json(); }).then(function (d) {
+    window.BIB_DATA = d; window.BIB_BASE = base;
+    var s = document.createElement('script'); s.src = base + 'core.js';
+    s.onload = function () { Bib.init(); };
+    document.body.appendChild(s);
+  });
+</script>

@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { entries, canonPublisher, slug, publishers } from '../../lib/data';
+export function getStaticPaths() { return entries.map((e) => ({ params: { id: e.id }, props: { e } })); }
+const { e } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const pubName = e.publisher && e.genre !== 'Journal article' ? canonPublisher(e.publisher, e.genre) : '';
+const hasPubPage = publishers.some((p) => p.name === pubName);
+const generic = ['Belizean Studies', 'Belize Archives and Records Service'];
+const kws = (e.kw || []).filter((k: string) => !generic.includes(k));
+const rows: [string, string][] = ([
+  ['Author(s)', e.authors], ['Year', (e.year_certainty === 'circa' ? 'c. ' : '') + e.year_display],
+  ['Publisher', [e.publisher, e.place].filter(Boolean).join(', ')], ['Type', e.genre], ['Edition', e.edition],
+  ['Languages', (e.langs || []).join(', ')], ['Pages', e.pages ? String(e.pages) : ''], ['ISBN', e.isbn],
+  ['Journal', e.journal ? `${e.journal}${e.issue ? ', no. ' + e.issue : ''}${e.month ? ' (' + e.month + ')' : ''}` : ''],
+  ['Held at', e.held_at], ['Places discussed', (e.about || []).map((p: any) => p.name).join(', ')],
+  ['Keywords', kws.join(', ')], ['Notes', e.notes],
+] as [string, string][]).filter(([, v]) => v && v.trim() && v.trim() !== 'c.');
+---
+<Base title={`${e.title} — Belizean Authors Bibliography`} description={`${e.title}${e.authors ? ' by ' + e.authors : ''}${e.year_display ? ' (' + e.year_display + ')' : ''}`}>
+<main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
+  <p><a href={base}>← Back to the bibliography</a></p>
+  {e.genre === 'Journal article' && <p class="badge">Archival Record via BARS</p>}
+  <h2 class="type">{e.title}{e.subtitle && <span style="font-weight:400">: {e.subtitle}</span>}</h2>
+  <dl>
+    {rows.map(([k, v]) => (
+      <Fragment><dt>{k}</dt><dd>{k === 'Publisher' && hasPubPage ? <a href={`${base}publishers/${slug(pubName)}/`}>{v}</a> : v}</dd></Fragment>
+    ))}
+    {e.links?.length > 0 && (
+      <Fragment><dt>Links</dt><dd>{e.links.map((l: any, i: number) => (
+        <Fragment>{i > 0 && '; '}<a href={l.url} rel="noopener">{l.label && l.label !== 'Link' ? l.label : l.type || 'Link'}<span class="vh"> (opens external site)</span></a></Fragment>
+      ))}</dd></Fragment>
+    )}
+  </dl>
+</main>
+</Base>

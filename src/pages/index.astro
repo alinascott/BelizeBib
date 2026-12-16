@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { entries, publishers } from '../lib/data';
+const base = import.meta.env.BASE_URL;
+const works = entries.filter((e) => e.genre !== 'Journal article');
+const archival = entries.length - works.length;
+const yrs = entries.filter((e) => e.year).map((e) => e.year as number);
+---
+<Base>
+<main id="main" class="wrap" style="padding-top:1.4rem">
+  <section class="hero" aria-labelledby="hero-h">
+    <h2 id="hero-h">Welcome to this Belizean Bibliography</h2>
+    <p>This living bibliography was designed to support Belizeans looking for specific thematic or genre-specific texts. Some books are published locally, and their local publishers are listed. Other books are self-published or available for purchase online. I have tried to include those as well. The Ministry of Education has digitized and made available several key Belizean history texts; those are also linked.</p>
+    <p>Finally, the Belize Archives and Records Service (BARS) and the Library Service have many copies of Belizean articles and books that are no longer publicly available. I have linked to many of those listed in their repository here. They are only accessible in person.</p>
+    <p>Part of this effort has been to encourage use of those collections for the future of Belizean scholarship. Consider visiting their locations, supporting the library service, and donating books you no longer use to fellow Belizeans.</p>
+    <ul class="stats" aria-label="At a glance">
+      <li><strong>{works.length}</strong><span>books and documents</span></li>
+      <li><strong>{archival}</strong><span>archival articles (BARS)</span></li>
+      <li><strong>{publishers.length}</strong><span>publishers</span></li>
+      <li><strong>{Math.min(...yrs)}–{Math.max(...yrs)}</strong><span>years covered</span></li>
+    </ul>
+    <p>Browse the list of books by title or keywords, explore the map, or follow along on the chronological timeline by publication date.</p>
+    <div class="ways">
+      <a class="way" data-carry href={`${base}list/`}><strong>Browse the list</strong><span>Search and filter every work</span></a>
+      <a class="way" data-carry href={`${base}map/`}><strong>Explore the map</strong><span>See where works were published</span></a>
+      <a class="way" data-carry href={`${base}timeline/`}><strong>Follow the timeline</strong><span>Read alongside Belizean history</span></a>
+    </div>
+    <form class="hero-search" role="search" aria-label="Search the bibliography" action={`${base}list/`} method="get">
+      <label for="hero-q">Or search by title, author, publisher, subject or year</label>
+      <div class="hero-search-row">
+        <input id="hero-q" name="q" type="search" autocomplete="off" placeholder="e.g. Garifuna, Zee Edgell, Cubola, 1981" />
+        <button type="submit" class="btn">Search</button>
+      </div>
+    </form>
+  </section>
+</main>
+</Base>

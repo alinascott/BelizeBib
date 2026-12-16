@@ -1,0 +1,67 @@
+---
+import '@fontsource-variable/rubik';
+import '../styles/base.css';
+import '../styles/variants.css';
+import { meta } from '../lib/data';
+interface Props { title?: string; description?: string; leaflet?: boolean }
+const { title = meta.title, description = 'A searchable, living bibliography of books and writings by Belizean authors, with a map and timeline.', leaflet = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  {leaflet && <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="masthead">
+    <h1><a href={base}><img src={`${base}images/header.webp`} width="2000" height="1000" alt="A Belizean Bibliography, a crowdsourced project. A collage of book covers and historical photographs from Belize." /></a></h1>
+    <nav class="site-nav" aria-label="Main">
+      <a class="home-btn" href={base} aria-label="Home: Belizean Authors Bibliography" aria-current={path === base ? 'page' : undefined}>
+        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><path d="M6 5.5h16a3 3 0 0 1 3 3V26H9a3 3 0 0 1-3-3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 23a3 3 0 0 1 3-3h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11 10h9M11 13.5h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span class="vh">Home</span>
+      </a>
+      <ul>
+        <li class="has-menu">
+          <button type="button" class="menu-btn" id="features-btn" aria-expanded="false" aria-controls="features-menu">Features <span aria-hidden="true">▾</span></button>
+          <ul id="features-menu" class="menu" hidden>
+            <li><a data-carry href={`${base}list/`} aria-current={path === `${base}list/` ? 'page' : undefined}>List</a></li>
+            <li><a data-carry href={`${base}map/`} aria-current={path === `${base}map/` ? 'page' : undefined}>Map</a></li>
+            <li><a data-carry href={`${base}timeline/`} aria-current={path === `${base}timeline/` ? 'page' : undefined}>Timeline</a></li>
+          </ul>
+        </li>
+        <li><a href={`${base}publishers/`} aria-current={path.startsWith(`${base}publishers/`) ? 'page' : undefined}>Publishers</a></li>
+        <li><a href={`${base}about/`} aria-current={path === `${base}about/` ? 'page' : undefined}>About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <slot />
+  <footer class="site-foot"><div class="wrap">
+    <h2 class="type">How entries were gathered</h2>
+    <p>Suggestions were crowdsourced through posts on the Belize Historical Society Facebook group, Instagram, and personal conversations, then checked and expanded through the curator’s own research. Entries marked “Archival Record via BARS” come from the <i>Belizean Studies</i> index held at the Belize Archives and Records Service (BARS), Belmopan.</p>
+    <p class="note">Version {meta.version}.</p>
+    <p class="foot-links"><a class="btn secondary" href={`${base}cite/`}>How to cite this</a></p>
+  </div></footer>
+  <script is:inline>
+    window.bibCarry=function(qs){document.querySelectorAll('a[data-carry]').forEach(function(a){if(!a.dataset.base)a.dataset.base=a.getAttribute('href');a.setAttribute('href',a.dataset.base+(qs?'?'+qs:''))})};
+    try{window.bibCarry(sessionStorage.getItem('bib-qs')||'')}catch(e){}
+  </script>
+  <script is:inline>
+    (function(){
+      var btn=document.getElementById('features-btn'),menu=document.getElementById('features-menu');
+      if(!btn)return;
+      function set(open){btn.setAttribute('aria-expanded',open);menu.hidden=!open}
+      btn.addEventListener('click',function(){set(menu.hidden)});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){set(false);btn.focus()}});
+      document.addEventListener('click',function(e){if(!menu.hidden&&!e.target.closest('.has-menu'))set(false)});
+      menu.addEventListener('focusout',function(e){if(!menu.contains(e.relatedTarget)&&e.relatedTarget!==btn)set(false)});
+      if(menu.querySelector('[aria-current]'))btn.classList.add('current');
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "belizean-authors-bibliography",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "sync-data": "cp ../belizean-authors-bibliography-public.json src/data/bibliography.json",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/rubik": "^5.3.1",
+    "astro": "^7.5.2"
+  }
+}

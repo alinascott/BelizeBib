@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import { meta } from '../../lib/data';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="How to cite this — Belizean Authors Bibliography">
+<main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
+  <h2 class="type" style="font-size:1.8rem;margin:0 0 .6rem">How to cite this</h2>
+  <p>To cite this bibliography as a whole, use:</p>
+  <p class="cite-box">Scott, Alina I., comp. <em>Belizean Authors Bibliography.</em> Living bibliography, version of {meta.version}.</p>
+  <p>Because this is a living bibliography, entries are added and corrected over time. Please cite the version date shown in the footer of each page, and add the date you accessed it and the web address.</p>
+  <p>To cite a single work, use the original book or article. Each entry’s page lists its author, year, publisher and, where known, where a copy is held.</p>
+  <p><a href={base}>← Back to the home page</a></p>
+</main>
+</Base>

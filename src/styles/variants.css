@@ -1,0 +1,58 @@
+/* ===== Look: Coast typography + Olive & Scallop palette on #f3f3f2, "Front door" layout ===== */
+:root{
+  --bg:#f3f3f2; --paper:#ffffff; --ink:#25271a; --muted:#55584a; --line:#dcdad2;
+  --link:#4f5517; --accent:#b5532a; --accent-soft:#f9e1d3; --btn:#4d531d; --focus:#0b57d0;
+  --bar:#6d7430; --bar-off:#d3d3cb; --head-bg:#f3f3f2; --head-ink:#25271a; --head-muted:#55584a; --rule:#25271a;
+  --sans:"Rubik Variable","Rubik",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --type:var(--sans); --serif:var(--sans);
+}
+body{font-size:1.05rem}
+h1,h2,.type{font-weight:700;letter-spacing:-.01em}
+.entry{box-shadow:0 1px 2px rgba(37,39,26,.08)}
+.layout{display:block}
+
+/* masthead image */
+.masthead{background:var(--bg)}
+.masthead h1{margin:0;line-height:0}
+.masthead img{display:block;width:100%;max-width:1100px;height:auto;max-height:460px;object-fit:contain;margin:0 auto}
+.site-nav{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--paper)}
+.site-nav{display:flex;align-items:center}
+.home-btn{display:inline-grid;place-items:center;width:3rem;height:3rem;margin-left:.75rem;color:var(--btn);border-radius:8px;flex:none}
+.home-btn:hover{background:var(--accent-soft)}
+.home-btn[aria-current=page]{border-bottom:4px solid var(--accent);border-radius:8px 8px 0 0}
+.site-nav ul{flex:1;padding-right:3.75rem!important;list-style:none;margin:0 auto;padding:0 1.25rem;max-width:1100px;display:flex;flex-wrap:wrap;gap:0 1.5rem;justify-content:center}
+.site-nav a{display:inline-block;padding:.8rem .2rem;font:600 1rem var(--sans);color:var(--ink);text-decoration-thickness:2px}
+.has-menu{position:relative}
+.menu-btn{font:600 1rem var(--sans);color:var(--ink);background:none;border:0;padding:.8rem .2rem;cursor:pointer;min-height:2.75rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.menu-btn.current{border-bottom:4px solid var(--accent);text-decoration:none}
+.menu{position:absolute;left:0;top:100%;z-index:20;min-width:11rem;margin:0;padding:.3rem;list-style:none;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:0 6px 16px rgba(0,0,0,.18)}
+.menu[hidden]{display:none}
+.menu a{display:block;padding:.6rem .8rem;border-radius:6px;text-decoration:none;min-height:2.5rem}
+.menu a:hover{background:var(--accent-soft)}
+.menu a[aria-current=page]{background:var(--accent-soft);border:0;font-weight:700}
+a.way{text-decoration:none}
+.site-nav a[aria-current=page]{text-decoration:none;border-bottom:4px solid var(--accent)}
+
+/* welcome panel */
+.hero{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:1.6rem;margin-bottom:1.4rem}
+.hero h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 .4rem}
+.hero p{margin:0 0 1rem;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.hero h2{margin-bottom:.8rem}
+.stats{list-style:none;display:flex;flex-wrap:wrap;gap:.8rem 2rem;padding:0;margin:1rem 0}
+.stats strong{display:block;font:700 1.9rem var(--sans);color:var(--btn);line-height:1.1}
+.stats span{font:.85rem var(--sans);color:var(--muted)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:1rem}
+.way{display:block;text-align:left;font:inherit;padding:1rem;border:2px solid var(--btn);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:5rem}
+.way strong{display:block;font:700 1.1rem var(--sans);color:var(--btn)}
+.way span{font:.9rem var(--sans);color:var(--muted)}
+.way:hover{background:var(--accent-soft)}
+.controls form label{font-size:1rem}
+
+.hero-search{margin-top:1.4rem}
+.hero-search-row{display:flex;gap:.6rem;margin-top:.3rem}
+.hero-search-row input{flex:1;min-width:0}
+.foot-links{margin:1rem 0 0}
+.foot-links .btn{display:inline-flex;align-items:center;text-decoration:none}
+.cite-box{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:1rem 1.2rem;font-size:1.1rem}
+.buy-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0}
+.buy-links .btn{text-decoration:none;display:inline-flex;align-items:center;margin-top:0}

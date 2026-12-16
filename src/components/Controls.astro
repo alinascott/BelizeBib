@@ -1,0 +1,17 @@
+---
+---
+<div class="controls">
+  <form id="search-form" role="search" aria-label="Search the bibliography" onsubmit="return false">
+    <label for="q">Search by title, author, publisher, subject or year</label>
+    <div class="field"><input id="q" type="search" autocomplete="off" placeholder="e.g. Garifuna, Zee Edgell, Cubola, 1981" /></div>
+  </form>
+  <div class="filters" role="group" aria-label="Filters">
+    <div class="field"><label for="genre">Type of work</label><select id="genre"></select></div>
+    <div class="field"><label for="lang">Language</label><select id="lang"></select></div>
+    <fieldset><legend>Year published</legend><div class="yrs"><label class="vh" for="from">From year</label><input id="from" type="number" inputmode="numeric" placeholder="from" /><span aria-hidden="true">to</span><label class="vh" for="to">To year</label><input id="to" type="number" inputmode="numeric" placeholder="to" /></div></fieldset>
+    <div class="field"><label for="sort">Sort by</label><select id="sort"><option value="rel">Best match</option><option value="old">Oldest first</option><option value="new">Newest first</option><option value="title">Title A–Z</option><option value="author">Author A–Z</option></select></div>
+    <div class="field check"><input id="articles" type="checkbox" /><label for="articles">Include archival records <span class="muted">(<i>Belizean Studies</i> articles, via BARS)</span></label></div>
+    <button type="button" id="clear" class="btn secondary" hidden>Clear all filters</button>
+  </div>
+  <ul id="chips" class="chips" aria-label="Active filters"></ul>
+</div>
