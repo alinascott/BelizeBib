@@ -56,3 +56,8 @@ a.way{text-decoration:none}
 .cite-box{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:1rem 1.2rem;font-size:1.1rem}
 .buy-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0}
 .buy-links .btn{text-decoration:none;display:inline-flex;align-items:center;margin-top:0}
+
+.masthead h1.site-title{line-height:1.2;font-size:clamp(1.2rem,3vw,1.6rem);padding:1rem 1.25rem;text-align:center}
+.masthead h1.site-title a{color:var(--ink);text-decoration:none}
+.site-nav a,.menu-btn{text-transform:uppercase;letter-spacing:.06em;font-size:.92rem}
+.menu a{letter-spacing:.06em}

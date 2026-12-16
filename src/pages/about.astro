@@ -3,5 +3,10 @@ import Base from '../layouts/Base.astro';
 import { aboutHtml } from '../lib/data';
 ---
 <Base title="About — Belizean Authors Bibliography">
-  <main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem"><Fragment set:html={aboutHtml} /></main>
+  <main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem"><Fragment set:html={aboutHtml} />
+    <h2 id="limitations">Limitations</h2>
+    <p>This project is a labor of love, and I hope to keep updating it in the coming years.</p>
+    <p>Keyword searching is limited in this first edition. Books have not yet been tagged by subject, so a search matches only the words recorded in an entry, mainly its title, along with the author, publisher and a few keywords. For example, a search for “medicine” will find a book on Maya medicine, but not a book on nursing in Belize.</p>
+    <p>If you notice anything on this site that is inaccurate or in need of correction, let me know and I will try to correct it.</p>
+  </main>
 </Base>
