@@ -16,6 +16,7 @@ const path = Astro.url.pathname;
   <title>{title}</title>
   <meta name="description" content={description} />
   {leaflet && <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />}
+  {leaflet && <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />}
 </head>
 <body>
   <a class="skip" href="#main">Skip to main content</a>

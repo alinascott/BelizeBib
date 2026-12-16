@@ -148,6 +148,12 @@
       return '<li><button type="button" class="chip" data-clear="' + x[0] + '">' + esc(x[1]) + ' <span aria-hidden="true">✕</span><span class="vh"> — remove this filter</span></button></li>';
     }).join('');
     var cl = $('#clear'); if (cl) cl.hidden = chips.length === 0;
+    var fc = $('#filter-count');
+    if (fc) { var n = panelFilterCount(); fc.textContent = n ? '(' + n + ' active)' : ''; }
+  }
+  /* filters that live inside the collapsible panel (search and map selection are outside it) */
+  function panelFilterCount() {
+    return (S.genre ? 1 : 0) + (S.lang ? 1 : 0) + (S.from != null || S.to != null ? 1 : 0) + (S.articles ? 1 : 0);
   }
 
   /* ---------- timeline ---------- */
@@ -161,22 +167,31 @@
     var host = $('#timeline'); if (!host) return;
     var base = filtered(true, true), byYear = {}, undated = 0, top = 1;
     base.forEach(function (e) { if (e.year) { byYear[e.year] = (byYear[e.year] || 0) + 1; top = Math.max(top, byYear[e.year]); } else undated++; });
-    var W = 1000, H = 170, L = 10, R = 10, base_y = 140, mh = 110;
+    /* L leaves room for the count scale; R keeps the last year label inside the chart */
+    var W = 1000, H = 170, L = 34, R = 24, base_y = 140, mh = 110;
+    var step = [1, 2, 5, 10, 20, 50].filter(function (v) { return top / v <= 4; })[0] || 100;
+    var yTop = Math.ceil(top / step) * step;
     var x = function (y) { return L + (y - MIN) / (MAX - MIN) * (W - L - R); };
     var bw = (W - L - R) / (MAX - MIN) * 0.78;
     var f = S.from != null ? S.from : MIN, t = S.to != null ? S.to : MAX;
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="tl-t tl-d" focusable="false">' +
-      '<title id="tl-t">Works by year of publication</title><desc id="tl-d">Bar chart, ' + MIN + ' to ' + MAX + '. Use the decade buttons below the chart to filter by period.</desc>';
+      '<title id="tl-t">Works by year of publication</title><desc id="tl-d">Bar chart, ' + MIN + ' to ' + MAX + ', up to ' + plural(top, 'work', 'works') + ' in a single year. Use the decade buttons below the chart to filter by period.</desc>';
+    for (var gv = step; gv <= yTop; gv += step) {
+      var gy = base_y - gv / yTop * mh;
+      s += '<line class="tl-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + gy + '" y2="' + gy + '"/><text class="tl-lab" x="' + (L - 6) + '" y="' + (gy + 4) + '" text-anchor="end">' + gv + '</text>';
+    }
+    s += '<text class="tl-lab" x="' + (L - 6) + '" y="' + (base_y + 4) + '" text-anchor="end">0</text>';
     if (S.from != null || S.to != null) s += '<rect class="tl-sel" x="' + x(f) + '" y="4" width="' + Math.max(2, x(t + 1) - x(f)) + '" height="' + (base_y - 4) + '"/>';
     for (var y = MIN; y < MAX; y++) {
       var n = byYear[y]; if (!n) continue;
-      var h = Math.max(3, n / top * mh), inR = y >= f && y <= t;
+      var h = Math.max(3, n / yTop * mh), inR = y >= f && y <= t;
       s += '<rect class="tl-bar' + (inR ? '' : ' off') + '" x="' + (x(y) + 0.5) + '" y="' + (base_y - h) + '" width="' + bw + '" height="' + h + '"><title>' + y + ': ' + n + (n === 1 ? ' work' : ' works') + '</title></rect>';
     }
     s += '<line class="tl-axis" x1="' + L + '" x2="' + (W - R) + '" y1="' + base_y + '" y2="' + base_y + '"/>';
     for (var d = MIN; d <= MAX; d += 10) s += '<line class="tl-tick" x1="' + x(d) + '" x2="' + x(d) + '" y1="' + base_y + '" y2="' + (base_y + 6) + '"/><text class="tl-lab" x="' + x(d) + '" y="' + (base_y + 22) + '" text-anchor="middle">' + d + '</text>';
-    MOMENTS.forEach(function (m, i) {
-      if (m.year < MIN || m.year > MAX) return;
+    var onChart = MOMENTS.filter(function (m) { return m.year >= MIN && m.year <= MAX; });
+    var early = MOMENTS.filter(function (m) { return m.year < MIN; });
+    onChart.forEach(function (m, i) {
       s += '<g class="tl-mom"><line x1="' + x(m.year) + '" x2="' + x(m.year) + '" y1="22" y2="' + base_y + '"/><circle cx="' + x(m.year) + '" cy="14" r="9"/><text x="' + x(m.year) + '" y="18" text-anchor="middle">' + (i + 1) + '</text><title>' + m.year + ': ' + esc(m.label) + '</title></g>';
     });
     s += '</svg>';
@@ -194,11 +209,15 @@
       dec.innerHTML = btns.join('');
     }
     var mo = $('#moments');
-    if (mo) mo.innerHTML = MOMENTS.map(function (m, i) {
-      var inChart = m.year >= MIN;
+    if (mo) mo.innerHTML = onChart.map(function (m, i) {
       return '<li><span class="mn" aria-hidden="true">' + (i + 1) + '</span> <strong>' + m.year + '</strong> — ' + esc(m.label) +
-        (inChart ? ' <button type="button" class="linkish" data-moment="' + m.year + '">Works within 5 years<span class="vh"> of ' + esc(m.label) + '</span></button>' : ' <span class="muted">(before the earliest work listed)</span>') + '</li>';
+        ' <button type="button" class="linkish" data-moment="' + m.year + '">Works within 5 years<span class="vh"> of ' + esc(m.label) + '</span></button></li>';
     }).join('');
+    var me = $('#moments-early'), meh = $('#moments-early-h');
+    if (me) {
+      me.innerHTML = early.map(function (m) { return '<li><strong>' + m.year + '</strong> — ' + esc(m.label) + '</li>'; }).join('');
+      me.hidden = !early.length; if (meh) meh.hidden = !early.length;
+    }
     var nt = $('#tl-note'); if (nt) nt.textContent = !undated ? '' : undated === 1 ? '1 work has no recorded date and is not shown on the timeline.' : undated + ' works have no recorded date and are not shown on the timeline.';
   }
 
@@ -325,7 +344,12 @@
     if (!mapReady) {
       map = L.map('map', { scrollWheelZoom: false, keyboard: true }).setView([17.15, -88.65], 8);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 14, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-      layer = L.layerGroup().addTo(map); mapReady = true;
+      layer = (L.markerClusterGroup ? L.markerClusterGroup({
+        maxClusterRadius: 30, showCoverageOnHover: false, spiderfyOnMaxZoom: true,
+        animate: !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+        iconCreateFunction: clusterIcon
+      }) : L.layerGroup()).addTo(map);
+      mapReady = true;
     }
     layer.clearLayers();
     /* spread clusters sharing one place around it */
@@ -337,9 +361,10 @@
         var ll = c.ll;
         if (cs.length > 1) { var a = i / cs.length * Math.PI * 2, r = 0.07 + 0.01 * cs.length; ll = [ll[0] + Math.sin(a) * r, ll[1] + Math.cos(a) * r * 1.1]; }
         var col = g.colorOf[c.group], size = Math.min(44, 24 + Math.sqrt(c.items.length) * 3);
-        var icon = L.divIcon({ className: 'pin-wrap', iconSize: [size, size], iconAnchor: [size / 2, size / 2],
-          html: '<span class="pin" style="width:' + size + 'px;height:' + size + 'px;background:' + col + ';color:' + (DARKTEXT[col] ? '#111' : '#fff') + '">' + c.items.length + '</span>' });
-        var mk = L.marker(ll, { icon: icon, keyboard: true, title: plural(c.items.length, 'work', 'works') + ' — ' + c.group + ', ' + c.name, alt: plural(c.items.length, 'work', 'works') + ', ' + c.group + ', ' + c.name });
+        var label = plural(c.items.length, 'work', 'works') + ', ' + c.group + ', ' + c.name;
+        var icon = new LabelIcon({ className: 'pin-wrap', iconSize: [size, size], iconAnchor: [size / 2, size / 2], label: label,
+          html: '<span class="pin" aria-hidden="true" style="width:' + size + 'px;height:' + size + 'px;background:' + col + ';color:' + (DARKTEXT[col] ? '#111' : '#fff') + '">' + c.items.length + '</span>' });
+        var mk = L.marker(ll, { icon: icon, keyboard: true, title: label, bibN: c.items.length, bibPlace: c.name, bibGroup: c.group });
         var pop = document.createElement('div');
         pop.innerHTML = '<strong>' + esc(c.name) + '</strong><br>' + esc(c.group) + ' — ' + c.items.length + (c.items.length === 1 ? ' work' : ' works') +
           '<ul class="pop-list">' + c.items.slice(0, 8).map(function (e) { return '<li>' + esc(e.title) + (e.year ? ' (' + e.year + ')' : '') + '</li>'; }).join('') + (c.items.length > 8 ? '<li>…and ' + (c.items.length - 8) + ' more</li>' : '') + '</ul>';
@@ -349,6 +374,22 @@
         mk.bindPopup(pop); mk.addTo(layer);
       });
     });
+  }
+  /* a divIcon whose element carries an accessible name (Leaflet only sets alt on image icons) */
+  var LabelIcon = window.L ? L.DivIcon.extend({
+    createIcon: function (old) { var el = L.DivIcon.prototype.createIcon.call(this, old); if (this.options.label) el.setAttribute('aria-label', this.options.label); return el; }
+  }) : null;
+  /* merged pin: neutral colour, total count, and a name like "28 works near Belize City, 6 publishers" */
+  function clusterIcon(cluster) {
+    var kids = cluster.getAllChildMarkers(), n = 0, groups = {}, places = {};
+    kids.forEach(function (k) { n += k.options.bibN; groups[k.options.bibGroup] = 1; places[k.options.bibPlace] = (places[k.options.bibPlace] || 0) + k.options.bibN; });
+    var place = Object.keys(places).sort(function (a, b) { return places[b] - places[a]; })[0];
+    var ng = Object.keys(groups).length;
+    var label = plural(n, 'work', 'works') + ' near ' + place + ', ' + plural(ng, S.group === 'publisher' ? 'publisher' : 'type', S.group === 'publisher' ? 'publishers' : 'types') + '. Select to zoom in.';
+    var size = Math.min(52, 30 + Math.sqrt(n) * 2.5);
+    cluster.options.title = label;
+    return new LabelIcon({ className: 'pin-wrap', iconSize: [size, size], iconAnchor: [size / 2, size / 2], label: label,
+      html: '<span class="pin pin-cluster" aria-hidden="true" style="width:' + size + 'px;height:' + size + 'px">' + n + '</span>' });
   }
   function setMapSel(key, label) {
     S.mapSel = { key: key, label: label }; S.shown = PAGE; updateAll(['list', 'chips', 'timeline']);
@@ -414,6 +455,11 @@
     }
     var restored = fromQS(location.search); if (!restored) { try { fromQS(sessionStorage.getItem('bib-qs') || ''); } catch (e) {} }
     var f = $('#from'), t = $('#to'); if (f) { f.min = MIN; f.max = MAX; } if (t) { t.min = MIN; t.max = MAX; }
+    var fp = $('#filter-panel');
+    if (fp) {
+      if (panelFilterCount() || S.sort !== 'rel') fp.open = true;
+      fp.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && fp.open) { fp.open = false; fp.querySelector('summary').focus(); } });
+    }
 
     var q = $('#q'), tm;
     if (q) q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { S.q = q.value.trim(); resetShown(); updateAll(); }, 160); });

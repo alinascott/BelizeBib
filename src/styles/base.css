@@ -72,6 +72,7 @@ dt{font-weight:600;color:var(--muted)}dd{margin:0}
 .tl-bar{fill:var(--bar,#1a1a1a)}.tl-bar.off{fill:var(--bar-off,#b9b5a8)}
 .tl-sel{fill:var(--accent-soft)}
 .tl-axis,.tl-tick{stroke:#444;stroke-width:1.2}
+.tl-grid{stroke:#25271a;stroke-opacity:.12;stroke-width:1}
 .tl-lab{font:12px var(--sans);fill:#444}
 .tl-mom line{stroke:var(--accent);stroke-width:1.2;stroke-dasharray:3 3}
 .tl-mom circle{fill:var(--accent)}
@@ -87,7 +88,8 @@ dt{font-weight:600;color:var(--muted)}dd{margin:0}
 /* map */
 #map{height:480px;border:2px solid var(--ink);border-radius:var(--radius);background:#dfe6e0}
 .pin{display:grid;place-items:center;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #1a1a1a;font:700 .9rem var(--sans)}
-.pin-wrap{background:none;border:0}
+.pin-wrap{background:none;border:0;border-radius:50%}
+.pin-cluster{background:var(--ink);color:#fff;font-size:.95rem}
 .sw{display:inline-block;width:.9rem;height:.9rem;border-radius:50%;border:2px solid #1a1a1a;vertical-align:-.1em;margin-right:.3rem}
 .lg .sw{margin:0}
 .pop-list{margin:.4rem 0 0;padding-left:1.1rem;font:.88rem/1.35 var(--sans);max-height:9rem;overflow:auto}
