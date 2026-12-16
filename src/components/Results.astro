@@ -1,16 +1,21 @@
 ---
 interface Props { heading?: string; initial?: any[] ; total?: number }
 const { heading = 'Works', initial = [], total = 0 } = Astro.props;
+import { entries } from '../lib/data';
 const base = import.meta.env.BASE_URL;
+const nBooks = entries.filter((e) => e.genre !== 'Journal article').length;
+const nArch = entries.length - nBooks;
+/* same wording core.js uses once the page's script has loaded */
+const status = initial.length ? `${nBooks} books and documents` + (nArch ? ` · ${nArch} archival records hidden (turn on “Include archival records” to search them)` : '') : '';
 ---
 <section aria-labelledby="results-heading" style="margin-top:1.6rem">
   <h2 id="results-heading" class="type" style="font-size:1.35rem;margin:0 0 .3rem">{heading}</h2>
-  <p id="status" class="status" role="status" aria-live="polite">{initial.length ? `${initial.length} of ${total} works` : ''}</p>
+  <p id="status" class="status" role="status" aria-live="polite">{status}</p>
   <ol id="results" class="entries" style="margin-top:.7rem">
     {initial.map((e) => (
       <li class="entry"><h3 class="entry-title"><a href={`${base}works/${e.id}/`}>{e.title}</a></h3>
         <p class="byline">{e.authors || 'Author not recorded'}</p>
-        <p class="meta">{[e.year_display, e.genre].filter(Boolean).join(' · ')}</p></li>
+        <p class="meta">{[e.year_display ? (e.year_certainty === 'circa' ? 'c. ' : '') + e.year_display : 'Date not recorded', e.genre].filter(Boolean).join(' · ')}</p></li>
     ))}
   </ol>
   <p id="empty" class="empty" hidden><strong>No works match.</strong> Try fewer words, check the spelling, or clear the filters.</p>

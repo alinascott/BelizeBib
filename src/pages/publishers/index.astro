@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { publishers, entries } from '../../lib/data';
+import { publishers, entries, byTitle } from '../../lib/data';
 const base = import.meta.env.BASE_URL;
 
 const names: Record<string, string> = {
@@ -13,11 +13,11 @@ const isBuy = (l: any) => l.type === 'purchase' || /(^|\.)amazon\.|amzn\.|booksh
 const buy = entries
   .map((e) => ({ e, links: (e.links || []).filter(isBuy) }))
   .filter((x) => x.links.length)
-  .sort((a, b) => a.e.title.localeCompare(b.e.title));
+  .sort((a, b) => byTitle(a.e, b.e));
 ---
 <Base title="Publishers — Belizean Authors Bibliography">
 <main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
-  <h2 class="type" style="font-size:1.8rem;margin:0 0 .6rem">Publishers</h2>
+  <h1 class="type" style="font-size:1.8rem;margin:0 0 .6rem">Publishers</h1>
   <div class="tabs" role="tablist" aria-label="Publishers sections">
     <button role="tab" id="tab-pub" aria-selected="true" aria-controls="panel-pub" type="button">Publishers</button>
     <button role="tab" id="tab-buy" aria-selected="false" aria-controls="panel-buy" tabindex="-1" type="button">Buy online <span class="count">({buy.length})</span></button>
@@ -33,7 +33,7 @@ const buy = entries
     <ol class="entries">
       {buy.map(({ e, links }) => (
         <li class="entry">
-          <h3 class="entry-title"><a href={`${base}works/${e.id}/`}>{e.title}</a></h3>
+          <h2 class="entry-title"><a href={`${base}works/${e.id}/`}>{e.title}</a></h2>
           <p class="byline">{e.authors || 'Author not recorded'}</p>
           <p class="meta">{[e.year_display, e.publisher].filter(Boolean).join(' · ') || 'Date not recorded'}</p>
           <p class="buy-links">

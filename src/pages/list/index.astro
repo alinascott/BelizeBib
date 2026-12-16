@@ -3,12 +3,12 @@ import Base from '../../layouts/Base.astro';
 import Controls from '../../components/Controls.astro';
 import Results from '../../components/Results.astro';
 import DataLoader from '../../components/DataLoader.astro';
-import { entries } from '../../lib/data';
-const initial = entries.filter((e) => e.genre !== 'Journal article').sort((a, b) => a.title.localeCompare(b.title));
+import { entries, byTitle } from '../../lib/data';
+const initial = entries.filter((e) => e.genre !== 'Journal article').sort(byTitle);
 ---
 <Base title="List — Belizean Authors Bibliography">
 <main id="main" class="wrap" style="padding-top:1.4rem">
-  <h2 class="type" style="font-size:1.8rem;margin:0 0 .3rem">Search and browse the list</h2>
+  <h1 class="type" style="font-size:1.8rem;margin:0 0 .3rem">Search and browse the list</h1>
   <p class="lede" style="margin-bottom:1rem">Search every work, then narrow by type, language or year.</p>
   <Controls />
   <Results heading="Works" initial={initial} total={entries.length} />

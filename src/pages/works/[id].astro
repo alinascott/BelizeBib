@@ -19,9 +19,9 @@ const rows: [string, string][] = ([
 ---
 <Base title={`${e.title} — Belizean Authors Bibliography`} description={`${e.title}${e.authors ? ' by ' + e.authors : ''}${e.year_display ? ' (' + e.year_display + ')' : ''}`}>
 <main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
-  <p><a href={base}>← Back to the bibliography</a></p>
+  <p><a id="back" href={`${base}list/`}>← Back to the list</a></p>
   {e.genre === 'Journal article' && <p class="badge">Archival Record via BARS</p>}
-  <h2 class="type">{e.title}{e.subtitle && <span style="font-weight:400">: {e.subtitle}</span>}</h2>
+  <h1 class="type work-title">{e.title}{e.subtitle && <span style="font-weight:400">: {e.subtitle}</span>}</h1>
   <dl>
     {rows.map(([k, v]) => (
       <Fragment><dt>{k}</dt><dd>{k === 'Publisher' && hasPubPage ? <a href={`${base}publishers/${slug(pubName)}/`}>{v}</a> : v}</dd></Fragment>
@@ -33,4 +33,17 @@ const rows: [string, string][] = ([
     )}
   </dl>
 </main>
+<script is:inline define:vars={{ base }}>
+  /* Coming from the list, map or timeline on this site? Go back, so the person's search and filters are kept. */
+  (function () {
+    try {
+      var r = new URL(document.referrer);
+      if (r.origin !== location.origin || !/^(list|map|timeline)\//.test(r.pathname.slice(base.length))) return;
+      var a = document.getElementById('back');
+      if (/^map\//.test(r.pathname.slice(base.length))) a.textContent = '← Back to the map';
+      if (/^timeline\//.test(r.pathname.slice(base.length))) a.textContent = '← Back to the timeline';
+      a.addEventListener('click', function (ev) { ev.preventDefault(); history.back(); });
+    } catch (e) {}
+  })();
+</script>
 </Base>

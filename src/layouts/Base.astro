@@ -21,9 +21,10 @@ const path = Astro.url.pathname;
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
     {path === base ? (
-      <h1><a href={base}><img src={`${base}images/header.webp`} width="2000" height="1000" alt="A Belizean Bibliography, a crowdsourced project. A collage of book covers and historical photographs from Belize." /></a></h1>
+      <div class="masthead-img"><a href={base}><img src={`${base}images/header.webp`} width="2000" height="1000" alt="A Belizean Bibliography: a collage of book covers and historical photographs from Belize." /></a></div>
+      <p class="tagline">A crowdsourced project</p>
     ) : (
-      <h1 class="site-title"><a href={base}>Belizean Authors Bibliography</a></h1>
+      <p class="site-title"><a href={base}>Belizean Authors Bibliography</a></p>
     )}
     <nav class="site-nav" aria-label="Main">
       <a class="home-btn" href={base} aria-label="Home: Belizean Authors Bibliography" aria-current={path === base ? 'page' : undefined}>

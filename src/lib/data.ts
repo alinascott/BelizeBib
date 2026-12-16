@@ -29,6 +29,13 @@ export function canonPublisher(pub: string, genre?: string) {
   if (/ministry of education/i.test(pub)) return 'Ministry of Education';
   return pub.replace(/\s*\(.*?\)\s*/g, ' ').trim();
 }
+/* Library-style title sort key: ignore accents and case, leading punctuation/brackets ("[", "@", quotes)
+   and a leading article in English or Spanish. Titles that start with a numeral ("@40: Conversations…")
+   file under the digit, i.e. before "A" — we do not spell numbers out ("forty"). Keep in step with core.js. */
+export const sortTitle = (t: string) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .replace(/^[^a-z0-9]+/, '').replace(/^(a|an|the|el|la|los|las)\s+/, '');
+export const byTitle = (a: { title: string }, b: { title: string }) => sortTitle(a.title).localeCompare(sortTitle(b.title));
+
 export const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export const publishers = (() => {
@@ -58,4 +65,5 @@ export function md(text: string) {
   if (list) out.push('</ul>');
   return out.join('\n');
 }
-export const aboutHtml = md(raw.reference as string);
+/* the About text's first heading is the page's h1 */
+export const aboutHtml = md(raw.reference as string).replace(/<h2>(.*?)<\/h2>/, '<h1>$1</h1>');

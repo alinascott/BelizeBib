@@ -17,7 +17,13 @@
     e.hay = norm([e.title, e.subtitle, e.authors, e.publisher, e.place, e.genre, e.journal,
       (e.kw || []).join(' '), e.notes, e.year_display, (e.langs || []).join(' ')].join(' | '));
     e.titleN = norm(e.title);
+    /* library sort key: drop leading punctuation/brackets and a leading article. Numerals ("@40") file
+       under the digit, before "A" (same rule as sortTitle in src/lib/data.ts). */
+    e.sortT = e.titleN.replace(/^[^a-z0-9]+/, '').replace(/^(a|an|the|el|la|los|las)\s+/, '');
   });
+  var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
+  var N_BOOKS = E.filter(function (e) { return e.genre !== 'Journal article'; }).length;
+  var N_ARCH = E.length - N_BOOKS;
 
   var COLORS = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00', '#56B4E9', '#7a5195', '#8c564b', '#4d4d4d'];
   var DARKTEXT = { '#E69F00': 1, '#56B4E9': 1 };
@@ -59,14 +65,18 @@
   function sorted(list) {
     var l = list.slice();
     var yr = function (e, fallback) { return e.year == null ? fallback : e.year; };
-    var cmpT = function (a, b) { return a.titleN.localeCompare(b.titleN); };
-    if (S.sort === 'rel') l.sort(function (a, b) { return (score(b) - score(a)) || cmpT(a, b); });
-    if (S.sort === 'new') l.sort(function (a, b) { return (yr(b, -1) - yr(a, -1)) || cmpT(a, b); });
-    if (S.sort === 'old') l.sort(function (a, b) { return (yr(a, 9999) - yr(b, 9999)) || cmpT(a, b); });
-    if (S.sort === 'title') l.sort(cmpT);
-    if (S.sort === 'author') l.sort(function (a, b) { return (a.authors ? 0 : 1) - (b.authors ? 0 : 1) || norm(a.authors).localeCompare(norm(b.authors)) || cmpT(a, b); });
+    var cmpT = function (a, b) { return a.sortT.localeCompare(b.sortT); };
+    var by = effSort();
+    if (by === 'rel') l.sort(function (a, b) { return (score(b) - score(a)) || cmpT(a, b); });
+    if (by === 'new') l.sort(function (a, b) { return (yr(b, -1) - yr(a, -1)) || cmpT(a, b); });
+    if (by === 'old') l.sort(function (a, b) { return (yr(a, 9999) - yr(b, 9999)) || cmpT(a, b); });
+    if (by === 'title') l.sort(cmpT);
+    if (by === 'author') l.sort(function (a, b) { return (a.authors ? 0 : 1) - (b.authors ? 0 : 1) || norm(a.authors).localeCompare(norm(b.authors)) || cmpT(a, b); });
     return l;
   }
+
+  /* "Best match" only means something when there is a search; otherwise the list is in title order. */
+  function effSort() { return S.sort === 'rel' && !S.q ? 'title' : S.sort; }
 
   /* ---------- list ---------- */
   function entryHTML(e) {
@@ -116,9 +126,11 @@
     var total = filtered(false, true).length;
     var st = $('#status');
     if (st) {
-      var bits = [lastList.length + ' of ' + E.length + ' works'];
-      if (S.q) bits.push('matching “' + S.q + '”');
-      st.textContent = bits.join(' ');
+      var all = S.articles ? E.length : N_BOOKS, txt;
+      if (lastList.length !== all || S.q) txt = lastList.length + ' of ' + (S.articles ? E.length + ' works, including archival records' : N_BOOKS + ' books and documents') + (S.q ? ' matching “' + S.q + '”' : '');
+      else if (S.articles) txt = E.length + ' works, including ' + plural(N_ARCH, 'archival record', 'archival records');
+      else txt = plural(N_BOOKS, 'book or document', 'books and documents') + (N_ARCH ? ' · ' + plural(N_ARCH, 'archival record', 'archival records') + ' hidden (turn on “Include archival records” to search them)' : '');
+      st.textContent = txt;
     }
   }
 
@@ -177,7 +189,7 @@
       for (var k = MIN; k < MAX; k += 10) {
         if (!dc[k]) continue;
         var pressed = S.from === k && S.to === k + 9;
-        btns.push('<li><button type="button" class="dec" data-dec="' + k + '" aria-pressed="' + pressed + '">' + k + 's <span class="count">' + dc[k] + '</span><span class="vh"> works</span></button></li>');
+        btns.push('<li><button type="button" class="dec" data-dec="' + k + '" aria-pressed="' + pressed + '">' + k + 's <span class="count">' + dc[k] + '</span><span class="vh">' + (dc[k] === 1 ? ' work' : ' works') + '</span></button></li>');
       }
       dec.innerHTML = btns.join('');
     }
@@ -187,7 +199,7 @@
       return '<li><span class="mn" aria-hidden="true">' + (i + 1) + '</span> <strong>' + m.year + '</strong> — ' + esc(m.label) +
         (inChart ? ' <button type="button" class="linkish" data-moment="' + m.year + '">Works within 5 years<span class="vh"> of ' + esc(m.label) + '</span></button>' : ' <span class="muted">(before the earliest work listed)</span>') + '</li>';
     }).join('');
-    var nt = $('#tl-note'); if (nt) nt.textContent = undated ? undated + ' works have no recorded date and are not shown on the timeline.' : '';
+    var nt = $('#tl-note'); if (nt) nt.textContent = !undated ? '' : undated === 1 ? '1 work has no recorded date and is not shown on the timeline.' : undated + ' works have no recorded date and are not shown on the timeline.';
   }
 
   /* ---------- map ---------- */
@@ -294,7 +306,7 @@
         return places[pl].map(function (c, i) {
           return '<tr>' + (i === 0 ? '<th scope="row" rowspan="' + places[pl].length + '">' + esc(pl) + '</th>' : '') +
             '<td><span class="sw" style="background:' + g.colorOf[c.group] + '" aria-hidden="true"></span>' + esc(c.group) + '</td><td>' + c.items.length + '</td>' +
-            '<td><button type="button" class="linkish" data-place="' + esc(c.key) + '" data-label="' + esc(c.group + ' · ' + c.name) + '">Show in list<span class="vh">: ' + c.items.length + ' works, ' + esc(c.group) + ', ' + esc(c.name) + '</span></button></td></tr>';
+            '<td><button type="button" class="linkish" data-place="' + esc(c.key) + '" data-label="' + esc(c.group + ' · ' + c.name) + '">Show in list<span class="vh">: ' + plural(c.items.length, 'work', 'works') + ', ' + esc(c.group) + ', ' + esc(c.name) + '</span></button></td></tr>';
         }).join('');
       }).join('');
       table.innerHTML = arr.length ? '<thead><tr><th scope="col">Place</th><th scope="col">' + (S.group === 'publisher' ? 'Publisher' : 'Type') + '</th><th scope="col">Works</th><th scope="col"><span class="vh">Action</span></th></tr></thead><tbody>' + rows + '</tbody>' : '';
@@ -302,7 +314,7 @@
     if (note) {
       var bits = [];
       var withPlace = list.filter(function (e) { return pointsFor(e).length; }).length;
-      bits.push(arr.reduce(function (a, c) { return a + c.items.length; }, 0) + ' placements on the map from ' + list.length + ' works in the current results.');
+      bits.push(arr.reduce(function (a, c) { return a + c.items.length; }, 0) + ' placements on the map from ' + plural(list.length, 'work', 'works') + ' in the current results.');
       if (S.mode === 'published') bits.push('Works are placed at their place of publication, or at the publisher’s base when only the publisher is known. Self-published and undated entries with no place on record cannot be mapped.');
       else bits.push('Works are placed at the places they discuss. Where none is recorded, they are placed at the publisher’s base.');
       if (unmapped) bits.push(unmapped + (unmapped === 1 ? ' work has a place but no coordinates' : ' works have a place but no coordinates') + ' yet (e.g. outside Belize).');
@@ -327,7 +339,7 @@
         var col = g.colorOf[c.group], size = Math.min(44, 24 + Math.sqrt(c.items.length) * 3);
         var icon = L.divIcon({ className: 'pin-wrap', iconSize: [size, size], iconAnchor: [size / 2, size / 2],
           html: '<span class="pin" style="width:' + size + 'px;height:' + size + 'px;background:' + col + ';color:' + (DARKTEXT[col] ? '#111' : '#fff') + '">' + c.items.length + '</span>' });
-        var mk = L.marker(ll, { icon: icon, keyboard: true, title: c.items.length + ' works — ' + c.group + ', ' + c.name, alt: c.items.length + ' works, ' + c.group + ', ' + c.name });
+        var mk = L.marker(ll, { icon: icon, keyboard: true, title: plural(c.items.length, 'work', 'works') + ' — ' + c.group + ', ' + c.name, alt: plural(c.items.length, 'work', 'works') + ', ' + c.group + ', ' + c.name });
         var pop = document.createElement('div');
         pop.innerHTML = '<strong>' + esc(c.name) + '</strong><br>' + esc(c.group) + ' — ' + c.items.length + (c.items.length === 1 ? ' work' : ' works') +
           '<ul class="pop-list">' + c.items.slice(0, 8).map(function (e) { return '<li>' + esc(e.title) + (e.year ? ' (' + e.year + ')' : '') + '</li>'; }).join('') + (c.items.length > 8 ? '<li>…and ' + (c.items.length - 8) + ' more</li>' : '') + '</ul>';
@@ -356,7 +368,8 @@
   }
   function syncInputs() {
     var set = function (id, v) { var el = $('#' + id); if (el && el.value !== String(v)) el.value = v; };
-    set('q', S.q); set('genre', S.genre); set('lang', S.lang); set('sort', S.sort);
+    set('q', S.q); set('genre', S.genre); set('lang', S.lang); set('sort', effSort());
+    var rel = $('#sort option[value="rel"]'); if (rel) { rel.disabled = !S.q; rel.hidden = !S.q; }
     set('from', S.from == null ? '' : S.from); set('to', S.to == null ? '' : S.to);
     var a = $('#articles'); if (a) a.checked = S.articles;
     $$('input[name="mapmode"]').forEach(function (r) { r.checked = r.value === S.mode; });
@@ -406,7 +419,9 @@
     if (q) q.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(function () { S.q = q.value.trim(); resetShown(); updateAll(); }, 160); });
     var form = $('#search-form'); if (form) form.addEventListener('submit', function (ev) { ev.preventDefault(); S.q = q.value.trim(); resetShown(); updateAll(); var r = $('#results-heading'); if (r) { r.tabIndex = -1; r.focus(); } });
     var bind = function (id, key, conv) { var el = $('#' + id); if (el) el.addEventListener('change', function () { S[key] = conv ? conv(el) : el.value; resetShown(); updateAll(); }); };
-    bind('genre', 'genre'); bind('lang', 'lang'); bind('sort', 'sort');
+    bind('genre', 'genre'); bind('lang', 'lang');
+    /* with no search, Title A–Z is the default, stored as 'rel' so it isn't written to the URL */
+    bind('sort', 'sort', function (el) { return el.value === 'title' && !S.q ? 'rel' : el.value; });
     bind('articles', 'articles', function (el) { return el.checked; });
     var yr = function (el) { var v = parseInt(el.value, 10); return isNaN(v) ? null : v; };
     bind('from', 'from', yr); bind('to', 'to', yr);

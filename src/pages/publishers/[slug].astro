@@ -1,18 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { publishers } from '../../lib/data';
+import { publishers, byTitle } from '../../lib/data';
 export function getStaticPaths() { return publishers.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
 const { p } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const list = [...p.list].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.title.localeCompare(b.title));
+const list = [...p.list].sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || byTitle(a, b));
 ---
 <Base title={`${p.name} — Belizean Authors Bibliography`}>
 <main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
   <p><a href={`${base}publishers/`}>← All publishers</a></p>
-  <h2 class="type">{p.name}</h2>
+  <h1 class="type">{p.name}</h1>
   <p class="status">{list.length} {list.length === 1 ? 'work' : 'works'}</p>
   <ol class="entries">{list.map((e) => (
-    <li class="entry"><h3 class="entry-title"><a href={`${base}works/${e.id}/`}>{e.title}</a></h3><p class="byline">{e.authors || 'Author not recorded'}</p><p class="meta">{e.year_display || 'Date not recorded'}</p></li>
+    <li class="entry"><h2 class="entry-title"><a href={`${base}works/${e.id}/`}>{e.title}</a></h2><p class="byline">{e.authors || 'Author not recorded'}</p><p class="meta">{e.year_display || 'Date not recorded'}</p></li>
   ))}</ol>
 </main>
 </Base>
