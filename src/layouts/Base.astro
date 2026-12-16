@@ -23,7 +23,7 @@ const path = Astro.url.pathname;
   <a class="skip" href="#main">Skip to main content</a>
   <header class="masthead">
     {path === base ? (
-      <div class="masthead-img"><a href={base}><img src={`${base}images/header.webp`} width="2000" height="1000" alt="A Belizean Bibliography: a collage of book covers and historical photographs from Belize." /></a></div>
+      <div class="masthead-img"><a href={base}><img src={`${base}images/header.webp`} width="2000" height="640" alt="A Belizean Bibliography: a collage of book covers and historical photographs from Belize." /></a></div>
       <p class="tagline">A crowdsourced project</p>
     ) : (
       <p class="site-title"><a href={base}>Belizean Authors Bibliography</a></p>

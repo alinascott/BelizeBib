@@ -20,11 +20,11 @@ h1{font-size:1.8rem;margin:0 0 .6rem}
 .layout{display:block}
 
 /* masthead image */
-.masthead{background:var(--grid),var(--bg)}
+.masthead{background:var(--bg)}
 .site-foot{background:var(--grid),var(--paper)}
 .masthead-img{margin:0;line-height:0}
-/* crop the bottom of the image (its picture of a search bar is not a real control) */
-.masthead img{display:block;width:100%;max-width:1100px;height:auto;aspect-ratio:5/2;object-fit:cover;object-position:top;margin:0 auto}
+/* shown at its own proportions (2000×640), scaled down evenly, never stretched or cropped */
+.masthead img{display:block;width:100%;max-width:1100px;height:auto;margin:0 auto}
 .site-nav{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--paper);display:flex;align-items:stretch;justify-content:center;gap:0 1.5rem;padding:0 .75rem}
 /* every nav item is the same height with a 4px bottom border, so the current-page bar lines up for the icon and the text */
 .home-btn{display:inline-grid;place-items:center;width:3rem;min-height:3rem;color:var(--btn);border-bottom:4px solid transparent;border-radius:8px 8px 0 0;flex:none}

@@ -27,5 +27,3 @@ Every push to `main` builds and deploys the site through `.github/workflows/depl
 - **Timeline: moments after independence.** `history_moments` in `bibliography.json` stops at 1981, but most
   works are from after 1990. Add later moments as `{ "year": …, "label": "…" }`. Alina to supply the events
   and dates; none have been added on her behalf.
-- **Masthead image.** Export a new `public/images/header.webp` without the picture of a search bar and the
-  down-arrow. Until then the bottom of the image is cropped with CSS (`.masthead img` in `variants.css`).
