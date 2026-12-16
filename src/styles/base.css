@@ -41,7 +41,6 @@ fieldset{border:0;margin:0;padding:0}
 
 /* chips */
 .chips{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-.chip{font:.9rem var(--sans);min-height:2.25rem;padding:.2rem .75rem;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:99px;cursor:pointer}
 .chip:hover{filter:brightness(.94)}
 
 /* results */
@@ -78,7 +77,9 @@ dt{font-weight:600;color:var(--muted)}dd{margin:0}
 .tl-mom circle{fill:var(--accent)}
 .tl-mom text{font:700 11px var(--sans);fill:#fff}
 .decades,.moments,.legend{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
-.dec,.lg{font:.95rem var(--sans);min-height:2.6rem;padding:.3rem .85rem;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+/* one pill style for filter controls: decade buttons, map key buttons and active-filter chips */
+.chip,.dec,.lg{font:.95rem var(--sans);min-height:2.5rem;padding:.3rem .85rem;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:99px;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem}
+.chip{background:var(--accent-soft)}
 .dec[aria-pressed=true],.lg.on{background:var(--btn,var(--ink));color:#fff}
 .count{font-size:.8rem;opacity:.8}
 .moments{display:block;font:.95rem/1.5 var(--sans)}
@@ -108,7 +109,7 @@ thead th{background:var(--accent-soft)}
 .site-head h1{font-size:clamp(1.6rem,4vw,2.5rem);margin:0}
 .kicker{font:.85rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--head-muted,var(--muted));margin:0}
 .lede{max-width:44rem;margin:.4rem 0 0}
-.site-foot{margin-top:3rem;padding:2rem 0;background:var(--paper);border-top:2px solid var(--ink);font-size:.98rem}
+.site-foot{margin-top:3rem;padding:2rem 0;background:var(--paper);border-top:1px solid var(--line);font-size:.98rem}
 .site-foot h2{font-size:1.15rem}
 .site-foot h3{font:600 1rem var(--sans);margin:1.2rem 0 .3rem}
 .site-foot ul{padding-left:1.2rem}

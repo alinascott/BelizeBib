@@ -4,18 +4,27 @@
   --link:#4f5517; --accent:#b5532a; --accent-soft:#f9e1d3; --btn:#4d531d; --focus:#0b57d0;
   --bar:#6d7430; --bar-off:#949489; --head-bg:#f3f3f2; --head-ink:#25271a; --head-muted:#55584a; --rule:#25271a;
   --sans:"Rubik Variable","Rubik",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  --type:var(--sans); --serif:var(--sans);
+  --type:var(--sans); --serif:"Source Serif 4 Variable",Georgia,"Times New Roman",serif;
+  /* the masthead's hand-drawn grid, as a faint background for the masthead and footer bands */
+  --grid:linear-gradient(rgba(37,39,26,.07) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(37,39,26,.07) 1px,transparent 1px) 0 0/44px 44px;
 }
-body{font-size:1.05rem}
-h1,h2,.type{font-weight:700;letter-spacing:-.01em}
+body{font-size:1.05rem;font-family:var(--sans)}
+/* serif for titles; Rubik for everything else */
+h1,h2,h1.type,h2.type,.entry-title,.work-title,.cite-box{font-family:var(--serif)}
+
+.type{font-weight:700;letter-spacing:-.01em}
+h1,h2,h1.type,h2.type{font-weight:650;letter-spacing:0}
 h1{font-size:1.8rem;margin:0 0 .6rem}
 .entry{box-shadow:0 1px 2px rgba(37,39,26,.08)}
+.entry-title{font-size:1.25rem}
 .layout{display:block}
 
 /* masthead image */
-.masthead{background:var(--bg)}
+.masthead{background:var(--grid),var(--bg)}
+.site-foot{background:var(--grid),var(--paper)}
 .masthead-img{margin:0;line-height:0}
-.masthead img{display:block;width:100%;max-width:1100px;height:auto;max-height:460px;object-fit:contain;margin:0 auto}
+/* crop the bottom of the image (its picture of a search bar is not a real control) */
+.masthead img{display:block;width:100%;max-width:1100px;height:auto;aspect-ratio:5/2;object-fit:cover;object-position:top;margin:0 auto}
 .site-nav{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);background:var(--paper);display:flex;align-items:stretch;justify-content:center;gap:0 1.5rem;padding:0 .75rem}
 /* every nav item is the same height with a 4px bottom border, so the current-page bar lines up for the icon and the text */
 .home-btn{display:inline-grid;place-items:center;width:3rem;min-height:3rem;color:var(--btn);border-bottom:4px solid transparent;border-radius:8px 8px 0 0;flex:none}
@@ -24,9 +33,10 @@ h1{font-size:1.8rem;margin:0 0 .6rem}
 .site-nav>ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:nowrap;gap:0 1.5rem;align-items:stretch}
 .site-nav>ul>li{display:flex}
 .site-nav>ul>li>a{display:flex;align-items:center;min-height:3rem;padding:0 .2rem;border-bottom:4px solid transparent}
-.site-nav a{font:600 1rem var(--sans);color:var(--ink);text-decoration-thickness:2px}
+.site-nav a{font:600 1rem var(--sans);color:var(--ink);text-decoration:none;text-decoration-thickness:2px}
+.site-nav a:hover,.menu-btn:hover{text-decoration:underline}
 .has-menu{position:relative}
-.menu-btn{font:600 1rem var(--sans);color:var(--ink);background:none;border:0;border-bottom:4px solid transparent;padding:0 .2rem;cursor:pointer;min-height:3rem;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.menu-btn{font:600 1rem var(--sans);color:var(--ink);background:none;border:0;border-bottom:4px solid transparent;padding:0 .2rem;cursor:pointer;min-height:3rem;text-decoration:none;text-decoration-thickness:2px;text-underline-offset:.15em}
 .menu-btn.current{border-bottom-color:var(--accent);text-decoration:none}
 .menu{position:absolute;left:0;top:100%;z-index:20;min-width:11rem;margin:0;padding:.3rem;list-style:none;background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:0 6px 16px rgba(0,0,0,.18)}
 .menu[hidden]{display:none}
@@ -45,7 +55,8 @@ a.way{text-decoration:none}
 .stats strong{display:block;font:700 1.9rem var(--sans);color:var(--btn);line-height:1.1}
 .stats span{font:.85rem var(--sans);color:var(--muted)}
 .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem;margin-top:1rem}
-.way{display:block;text-align:left;font:inherit;padding:1rem;border:2px solid var(--btn);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;min-height:5rem}
+/* framed like the photos in the masthead */
+.way{display:block;text-align:left;font:inherit;padding:1rem;border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;min-height:5rem;box-shadow:3px 3px 0 rgba(37,39,26,.22)}
 .way strong{display:block;font:700 1.1rem var(--sans);color:var(--btn)}
 .way span{font:.9rem var(--sans);color:var(--muted)}
 .way:hover{background:var(--accent-soft)}
@@ -55,6 +66,8 @@ a.way{text-decoration:none}
 .hero-search-row{display:flex;gap:.6rem;margin-top:.3rem}
 .hero-search-row input{flex:1;min-width:0}
 .foot-links{margin:1rem 0 0}
+.foot-row .note{margin:.6rem 0 0}
+@media (min-width:600px){.foot-row{display:flex;align-items:center;gap:1.2rem;margin-top:1rem}.foot-row p{margin:0}.foot-row .note{margin:0}}
 .foot-links .btn{display:inline-flex;align-items:center;text-decoration:none}
 .cite-box{background:var(--paper);border:2px solid var(--ink);border-radius:var(--radius);padding:1rem 1.2rem;font-size:1.1rem}
 .buy-links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0 0}
