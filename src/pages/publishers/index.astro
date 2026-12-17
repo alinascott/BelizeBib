@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { publishers, entries, byTitle } from '../../lib/data';
+import { publishers, entries, byTitle, free, ebelize } from '../../lib/data';
+import FreeEntry from '../../components/FreeEntry.astro';
 const base = import.meta.env.BASE_URL;
 
 const names: Record<string, string> = {
@@ -10,6 +11,9 @@ const names: Record<string, string> = {
 };
 const store = (url: string) => { const h = new URL(url).hostname.replace(/^www\./, ''); return names[h] || h; };
 const isBuy = (l: any) => l.type === 'purchase' || /(^|\.)amazon\.|amzn\.|bookshop\.org$/i.test(new URL(l.url).hostname);
+/* 501 Academy sits in the list by its number of works, marked as an online library */
+const pubList = [...publishers.map((p) => ({ ...p, online: false })), { ...ebelize, online: true }]
+  .sort((a, b) => b.list.length - a.list.length || a.name.localeCompare(b.name));
 const buy = entries
   .map((e) => ({ e, links: (e.links || []).filter(isBuy) }))
   .filter((x) => x.links.length)
@@ -21,11 +25,12 @@ const buy = entries
   <div class="tabs" role="tablist" aria-label="Publishers sections">
     <button role="tab" id="tab-pub" aria-selected="true" aria-controls="panel-pub" type="button">Publishers</button>
     <button role="tab" id="tab-buy" aria-selected="false" aria-controls="panel-buy" tabindex="-1" type="button">Buy online <span class="count">({buy.length})</span></button>
+    <button role="tab" id="tab-free" aria-selected="false" aria-controls="panel-free" tabindex="-1" type="button">Read free online <span class="count">({free.length})</span></button>
   </div>
 
   <div role="tabpanel" id="panel-pub" aria-labelledby="tab-pub">
-    <p class="muted">Publishers with at least one book or document in the bibliography (self-published works and archival journal articles are not listed here).</p>
-    <ul>{publishers.map((p) => <li style="margin:.4rem 0"><a href={`${base}publishers/${p.slug}/`}>{p.name}</a> <span class="muted">({p.list.length})</span></li>)}</ul>
+    <p class="muted">Publishers with at least one book or document in the bibliography (self-published works and archival journal articles are not listed here). 501 Academy is included as the source of the free digital copies in its eBelize Library.</p>
+    <ul>{pubList.map((p) => <li style="margin:.4rem 0"><a href={`${base}publishers/${p.slug}/`}>{p.name}</a> <span class="muted">({p.list.length}{p.online ? ', free online library' : ''})</span></li>)}</ul>
   </div>
 
   <div role="tabpanel" id="panel-buy" aria-labelledby="tab-buy" hidden>
@@ -45,6 +50,11 @@ const buy = entries
       ))}
     </ol>
   </div>
+
+  <div role="tabpanel" id="panel-free" aria-labelledby="tab-free" hidden>
+    <p class="muted">Books and documents in the bibliography that you can read online at no cost. Many are digital copies from the <a href={`${base}publishers/${ebelize.slug}/`}>eBelize Library at 501 Academy</a>. Links go to other sites; some may ask you to sign in or create a free account.</p>
+    <ol class="entries">{free.map((e) => <FreeEntry e={e} />)}</ol>
+  </div>
 </main>
 <script is:inline>
   (function () {
@@ -52,7 +62,7 @@ const buy = entries
     function show(tab, focus) {
       tabs.forEach(function (t) { var on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
       if (focus) tab.focus();
-      history.replaceState(null, '', tab.id === 'tab-buy' ? '#buy' : location.pathname);
+      history.replaceState(null, '', tab.id === 'tab-pub' ? location.pathname : '#' + tab.id.slice(4));
     }
     tabs.forEach(function (t, i) {
       t.addEventListener('click', function () { show(t); });
@@ -61,7 +71,7 @@ const buy = entries
         if (j == null) return; e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length], true);
       });
     });
-    if (location.hash === '#buy') show(document.getElementById('tab-buy'));
+    var start = document.getElementById('tab-' + location.hash.slice(1)); if (start && location.hash) show(start);
   })();
 </script>
 </Base>

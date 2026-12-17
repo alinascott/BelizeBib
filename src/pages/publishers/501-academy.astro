@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import FreeEntry from '../../components/FreeEntry.astro';
+import { ebelize } from '../../lib/data';
+const base = import.meta.env.BASE_URL;
+---
+<Base title={`${ebelize.name} — Belizean Authors Bibliography`} description="Works in the Belizean Authors Bibliography with free digital copies in the eBelize Library at 501 Academy.">
+<main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
+  <p><a href={`${base}publishers/`}>← All publishers</a></p>
+  <h1 class="type">{ebelize.name}</h1>
+  <p>501 Academy is not the publisher of these works. Its eBelize Library offers free digital copies of them, and this bibliography links to those copies.</p>
+  <p class="cite-box">Source: eBelize Library, 501 Academy. <a href={ebelize.url} rel="noopener">{ebelize.url}<span class="vh"> (opens external site)</span></a></p>
+  <p class="status">{ebelize.list.length} works</p>
+  <ol class="entries">{ebelize.list.map((e) => <FreeEntry e={e} />)}</ol>
+</main>
+</Base>

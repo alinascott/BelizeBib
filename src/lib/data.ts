@@ -67,3 +67,19 @@ export function md(text: string) {
 }
 /* the About text's first heading is the page's h1 */
 export const aboutHtml = md(raw.reference as string).replace(/<h2>(.*?)<\/h2>/, '<h1>$1</h1>');
+
+/* free-to-read links ("free / online" in the data) and where they live */
+const freeSites: Record<string, string> = {
+  '501academy.edu.bz': '501 Academy', 'drive.google.com': 'Google Drive', 'archive.org': 'Internet Archive',
+  'scribd.com': 'Scribd', 'issuu.com': 'Issuu', 'ufdc.ufl.edu': 'UF Digital Collections', 'nichbelize.org': 'NICH',
+  'ambergristoday.com': 'Ambergris Today', 'ambergriscaye.com': 'ambergriscaye.com',
+};
+export const freeSite = (url: string) => { const h = new URL(url).hostname.replace(/^www\./, ''); return freeSites[h] || h; };
+export const freeLinks = (e: Entry) => ((e.links || []) as any[]).filter((l) => l.type === 'free / online');
+export const free = entries.filter((e) => freeLinks(e).length).sort(byTitle);
+
+/* 501 Academy's eBelize Library: works whose free copy came from it */
+export const ebelize = {
+  name: '501 Academy (eBelize Library)', slug: '501-academy', url: 'https://501academy.edu.bz/ebelize-library/',
+  list: entries.filter((e) => ((raw.entries as any[]).find((r) => r.id === e.id)?.provenance || []).includes('ebelize')).sort(byTitle),
+};

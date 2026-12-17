@@ -1,0 +1,16 @@
+---
+import { freeLinks, freeSite, type Entry } from '../lib/data';
+interface Props { e: Entry }
+const { e } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<li class="entry">
+  <h2 class="entry-title"><a href={`${base}works/${e.id}/`}>{e.title}</a></h2>
+  <p class="byline">{e.authors || 'Author not recorded'}</p>
+  <p class="meta">{[e.year_display, e.publisher].filter(Boolean).join(' · ') || 'Date not recorded'}</p>
+  <p class="buy-links">
+    {freeLinks(e).map((l: any) => (
+      <a class="btn small secondary" href={l.url} rel="noopener">Read on {freeSite(l.url)}{freeSite(l.url) === 'Internet Archive' ? ' (free to borrow)' : ''}<span class="vh"> (opens external site)</span></a>
+    ))}
+  </p>
+</li>
