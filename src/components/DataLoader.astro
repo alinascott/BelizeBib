@@ -3,8 +3,8 @@ interface Props { leaflet?: boolean }
 const { leaflet = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
-{leaflet && <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" is:inline></script>}
-{leaflet && <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" is:inline></script>}
+{leaflet && <script src={`${base}vendor/leaflet/leaflet.js`} is:inline></script>}
+{leaflet && <script src={`${base}vendor/leaflet/leaflet.markercluster.js`} is:inline></script>}
 <script is:inline define:vars={{ base }}>
   fetch(base + 'data.json').then(function (r) { return r.json(); }).then(function (d) {
     window.BIB_DATA = d; window.BIB_BASE = base;

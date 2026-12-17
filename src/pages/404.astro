@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Page not found — Belizean Authors Bibliography">
+  <main id="main" class="wrap" style="padding-top:1.4rem;max-width:46rem">
+    <h1>Page not found</h1>
+    <p>Sorry, there is no page at this address. The link may be mistyped, or the page may have moved.</p>
+    <p>You can <a href={`${base}list/`}>search the whole list</a>, or start again from the <a href={base}>home page</a>.</p>
+  </main>
+</Base>
