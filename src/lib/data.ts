@@ -70,7 +70,7 @@ export const aboutHtml = md(raw.reference as string).replace(/<h2>(.*?)<\/h2>/, 
 
 /* free-to-read links ("free / online" in the data) and where they live */
 const freeSites: Record<string, string> = {
-  '501academy.edu.bz': '501 Academy', 'drive.google.com': 'Google Drive', 'archive.org': 'Internet Archive',
+  '501academy.edu.bz': '501 Academy', 'drive.google.com': '501 Academy' /* all Drive copies come from its eBelize Library */, 'archive.org': 'Internet Archive',
   'scribd.com': 'Scribd', 'issuu.com': 'Issuu', 'ufdc.ufl.edu': 'UF Digital Collections', 'nichbelize.org': 'NICH',
   'ambergristoday.com': 'Ambergris Today', 'ambergriscaye.com': 'ambergriscaye.com',
 };
