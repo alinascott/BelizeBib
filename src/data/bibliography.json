@@ -2702,7 +2702,7 @@
     "Garifuna"
    ],
    "isbn": "",
-   "pages": null,
+   "pages": 8,
    "links": [
     {
      "label": "Link",
@@ -2713,7 +2713,7 @@
    "provenance": [
     "ebelize"
    ],
-   "notes": "",
+   "notes": "Illustrated brochure for the Gulisi Garifuna Museum, Chuluhadiwa Garinagu Monument Park, Dangriga. Opens with a message from Prime Minister Said Musa. Sponsors listed: the Government of Belize; the Republic of China (Taiwan); Simon Quan and Family; Belize Telecommunications Limited; the National Institute of Culture and History (NICH); and the National Garifuna Council. Printed by Print Belize Ltd., Belmopan. No author or date is given.",
    "annotation": "",
    "places_about": [
     {
@@ -2732,18 +2732,35 @@
    "id": "belize-requiem-to-a-movement",
    "title": "Belize: Requiem to a Movement",
    "subtitle": "",
-   "contributors": [],
+   "contributors": [
+    {
+     "name": "Andrew Steinhauer",
+     "role": "contributor"
+    },
+    {
+     "name": "Kim Baranowski",
+     "role": "contributor"
+    },
+    {
+     "name": "Jules Vasquez",
+     "role": "contributor"
+    },
+    {
+     "name": "Yasser Musa",
+     "role": "contributor"
+    }
+   ],
    "year": null,
    "year_display": "",
    "year_certainty": "unknown",
    "edition": "",
-   "publisher": "",
+   "publisher": "Five-O-One Art Projects",
    "place": "",
    "languages": [],
-   "genre": "Politics",
+   "genre": "Art",
    "keywords": [],
    "isbn": "",
-   "pages": null,
+   "pages": 8,
    "links": [
     {
      "label": "Link",
@@ -2754,7 +2771,7 @@
    "provenance": [
     "ebelize"
    ],
-   "notes": "",
+   "notes": "Exhibition catalogue of work by Belizean artists Santiago Cal, Yasser Musa, Damian Perdomo and Gilvano Swasey, shown at the Fourth Biennial of the Caribbean, Museo de Arte Moderno, Santo Domingo, Dominican Republic (November 14, 2001 – February 17, 2002). Essays by Andrew Steinhauer, Kim Baranowski, Jules Vasquez and Yasser Musa. Curator: Joan Duran. Catalogue produced by Five-O-One Art Projects; cover woodcut by Jack Lin. With the support of the Embassy of Belize; artists represented by the Image Factory Art Foundation, Belize City.",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -5861,7 +5878,9 @@
    "edition": "",
    "publisher": "RB Publishings",
    "place": "",
-   "languages": [],
+   "languages": [
+    "English"
+   ],
    "genre": "Short stories",
    "keywords": [],
    "isbn": "9789769592902",
@@ -5871,9 +5890,15 @@
      "label": "Goodreads",
      "url": "https://www.goodreads.com/book/show/35150444-what-if-i-love-her",
      "type": "review / article"
+    },
+    {
+     "label": "7News",
+     "url": "https://www.7newsbelize.com/sstory.php?nid=35996",
+     "type": "review / article"
     }
    ],
    "provenance": [
+    "curator",
     "instagram"
    ],
    "notes": "Launched April 2016 at the National Heritage Library, Belmopan. Peyrefitte describes herself as \"a Belizean by birth.\"",
@@ -8480,48 +8505,6 @@
     "lat": null,
     "lng": null
    },
-   "journal": "",
-   "issue": "",
-   "month": "",
-   "held_at": ""
-  },
-  {
-   "id": "what-if-i-love-her-and-other-stories-2",
-   "title": "What If...I Love Her: And Other Stories",
-   "subtitle": "",
-   "contributors": [
-    {
-     "name": "Kesha Peyrefitte",
-     "role": "author"
-    }
-   ],
-   "year": 2017,
-   "year_display": "2017",
-   "year_certainty": "exact",
-   "edition": "",
-   "publisher": "",
-   "place": "",
-   "languages": [
-    "English"
-   ],
-   "genre": "",
-   "keywords": [],
-   "isbn": "",
-   "pages": null,
-   "links": [
-    {
-     "label": "7News",
-     "url": "https://www.7newsbelize.com/sstory.php?nid=35996",
-     "type": "review / article"
-    }
-   ],
-   "provenance": [
-    "curator"
-   ],
-   "notes": "",
-   "annotation": "",
-   "places_about": [],
-   "publication_coords": null,
    "journal": "",
    "issue": "",
    "month": "",
