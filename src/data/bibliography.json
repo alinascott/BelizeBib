@@ -2,7 +2,7 @@
  "schema_version": 1,
  "title": "Belizean Authors Bibliography",
  "curator": "Alina I. Scott",
- "version_date": "2026-12-16",
+ "version_date": "2026-12-17",
  "genres": [
   "Conference proceedings",
   "Bibliography",
@@ -390,7 +390,7 @@
     }
    ],
    "year": 2006,
-   "year_display": "2006 (reprinted 2012)",
+   "year_display": "2006",
    "year_certainty": "exact",
    "edition": "",
    "publisher": "Cubola Books",
@@ -413,7 +413,7 @@
     "fb-thread",
     "cubola"
    ],
-   "notes": "Draws on Colonel James Lawrie's 1789 journal, a rare day-to-day record of enslaved workers in the mahogany and logwood trade.",
+   "notes": "Draws on Colonel James Lawrie's 1789 journal, a rare day-to-day record of enslaved workers in the mahogany and logwood trade. Reprinted 2012.",
    "annotation": "",
    "places_about": [],
    "publication_coords": {
@@ -2512,11 +2512,11 @@
    "subtitle": "",
    "contributors": [
     {
-     "name": "katie numi usher",
+     "name": "Katie Numi Usher",
      "role": "author"
     },
     {
-     "name": "yasser musa",
+     "name": "Yasser Musa",
      "role": "author"
     }
    ],
@@ -2715,7 +2715,13 @@
    ],
    "notes": "",
    "annotation": "",
-   "places_about": [],
+   "places_about": [
+    {
+     "name": "Dangriga",
+     "lat": 16.97,
+     "lng": -88.22
+    }
+   ],
    "publication_coords": null,
    "journal": "",
    "issue": "",
@@ -5676,42 +5682,6 @@
    "held_at": ""
   },
   {
-   "id": "dimensions-boundaries-of-garifunaduau",
-   "title": "Dimensions & Boundaries of Garifunaduau",
-   "subtitle": "",
-   "contributors": [
-    {
-     "name": "Lucia Ellis",
-     "role": "author"
-    }
-   ],
-   "year": null,
-   "year_display": "",
-   "year_certainty": "unknown",
-   "edition": "",
-   "publisher": "",
-   "place": "",
-   "languages": [],
-   "genre": "Archaeology / Anthropology",
-   "keywords": [
-    "Garifuna"
-   ],
-   "isbn": "",
-   "pages": null,
-   "links": [],
-   "provenance": [
-    "fb-thread"
-   ],
-   "notes": "",
-   "annotation": "",
-   "places_about": [],
-   "publication_coords": null,
-   "journal": "",
-   "issue": "",
-   "month": "",
-   "held_at": ""
-  },
-  {
    "id": "toledo-footballers-and-athletes",
    "title": "Toledo Footballers and Athletes",
    "subtitle": "",
@@ -5980,7 +5950,7 @@
     }
    ],
    "year": 2003,
-   "year_display": "2003 (2nd ed.)",
+   "year_display": "2003",
    "year_certainty": "exact",
    "edition": "2nd ed.",
    "publisher": "s.n. (printed by BRC Printing, Benque Viejo del Carmen)",
@@ -6571,7 +6541,7 @@
     }
    ],
    "year": 1926,
-   "year_display": "c. 1926 (1920s)",
+   "year_display": "c. 1926",
    "year_certainty": "circa",
    "edition": "",
    "publisher": "Self-published",
@@ -6825,7 +6795,7 @@
     }
    ],
    "year": 2018,
-   "year_display": "2018 (Amazon lists May 2017)",
+   "year_display": "2018",
    "year_certainty": "exact",
    "edition": "",
    "publisher": "Self-published",
@@ -6847,7 +6817,7 @@
    "provenance": [
     "bnlsis"
    ],
-   "notes": "Covers 26 parties since the 1950s. Launched November 2018 (Leo Bradley Library, Belize City). ISBN 9789769556379. Lawrence Vernon (b. 1937) is a Belizean librarian, former Chief Librarian of the National Library Service, and historian.",
+   "notes": "Covers 26 parties since the 1950s. Launched November 2018 (Leo Bradley Library, Belize City). ISBN 9789769556379. Lawrence Vernon (b. 1937) is a Belizean librarian, former Chief Librarian of the National Library Service, and historian. Amazon lists May 2017.",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -8284,7 +8254,7 @@
     }
    ],
    "year": 1993,
-   "year_display": "revised and republished in",
+   "year_display": "1993",
    "year_certainty": "exact",
    "edition": "",
    "publisher": "",
@@ -8834,17 +8804,26 @@
    "publisher": "",
    "place": "",
    "languages": [],
-   "genre": "",
-   "keywords": [],
+   "genre": "Archaeology / Anthropology",
+   "keywords": [
+    "Garifuna"
+   ],
    "isbn": "",
    "pages": null,
    "links": [],
    "provenance": [
-    "curator"
+    "curator",
+    "fb-thread"
    ],
    "notes": "",
    "annotation": "",
-   "places_about": [],
+   "places_about": [
+    {
+     "name": "Dangriga",
+     "lat": 16.97,
+     "lng": -88.22
+    }
+   ],
    "publication_coords": null,
    "journal": "",
    "issue": "",
@@ -12008,7 +11987,7 @@
   },
   {
    "id": "bzst-13-scripture-commentary",
-   "title": "Scripture Commentary:",
+   "title": "Scripture Commentary",
    "subtitle": "",
    "contributors": [
     {
@@ -13185,7 +13164,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -18528,7 +18507,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "Reports on the contacts of the British with their neighbors, particularly the Maya, are rare in papers from the 17th and 18th centuries. Reasons have been claimed in the illiteracy of the English settlers and hazards of the times. Information on the indigenous inhabitants has also been sought, with some success, in the papers of the Audiencia of Mexico, as is logical, for much of this area was administered, via Salamanca de Bacalar, ultimately by the Audiencia of Mexico.",
+   "notes": "Reports on the contacts of the British with their neighbors, particularly the Maya, are rare in papers from the 17th and 18th centuries. Reasons have been claimed in the illiteracy of the English settlers and hazards of the times. Information on the indigenous inhabitants has also been sought, with some success, in the papers of the Audiencia of Mexico, as is logical, for much of this area was administered, via Salamanca de Bacalar, ultimately by the Audiencia of Mexico. Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -18567,7 +18546,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "This issue is base on the Anglo-Guatemalan Claim",
+   "notes": "This issue is base on the Anglo-Guatemalan Claim Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -19722,7 +19701,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "This paper argues that economic development in Guatemala, in particular the exploration and exportation of petroleum, was an important factor which helps to account for the Guatemalan Government’s readiness to negotiate the Heads of Agreement, the attempt made in March of 1981 to resolve the long-standing dispute with Britain over Belize. The following will attempt to gather the evidence for this claim by examining the state of affairs in Northern Guatemala from the late 1970s to the early 1980s, and by showing their connection with the topic which surfaced in the Heads of Agreement, the construction of pipelines from Guatemala through Belize.",
+   "notes": "This paper argues that economic development in Guatemala, in particular the exploration and exportation of petroleum, was an important factor which helps to account for the Guatemalan Government’s readiness to negotiate the Heads of Agreement, the attempt made in March of 1981 to resolve the long-standing dispute with Britain over Belize. The following will attempt to gather the evidence for this claim by examining the state of affairs in Northern Guatemala from the late 1970s to the early 1980s, and by showing their connection with the topic which surfaced in the Heads of Agreement, the construction of pipelines from Guatemala through Belize. Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -20514,7 +20493,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "With healthy doses of good fortune, the secret proposal laying before the German Minister to Mexico might reshape the map of Central America. It might also relieve beleaguered German troops on the Western Front. In the desperate summer of 1918, German Minister von Eckhardt had to consider any proposal that could possibly aid the Fatherland’s faltering war effort.",
+   "notes": "With healthy doses of good fortune, the secret proposal laying before the German Minister to Mexico might reshape the map of Central America. It might also relieve beleaguered German troops on the Western Front. In the desperate summer of 1918, German Minister von Eckhardt had to consider any proposal that could possibly aid the Fatherland’s faltering war effort. Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -20596,7 +20575,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -20830,7 +20809,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprinted in issue 100 (April 2003).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -20986,7 +20965,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -21025,7 +21004,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "This paper sets out to review developments within Guatemala over the last decade with the aim of providing some informative commentary on developments within Guatemala which could help explain the dramatic turnabout of the entrenched Guatemalan refusal to recognize and independent Belize.",
+   "notes": "This paper sets out to review developments within Guatemala over the last decade with the aim of providing some informative commentary on developments within Guatemala which could help explain the dramatic turnabout of the entrenched Guatemalan refusal to recognize and independent Belize. Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -21064,7 +21043,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprinted in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22203,7 +22182,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "Reprinted in the September 2001 issue.",
+   "notes": "Reprint; first published in issue 21 (May 1976).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22242,7 +22221,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "Reprinted in the September 2001 issue.",
+   "notes": "Reprint; first published in issue 64 (1983).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22281,7 +22260,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "This article attempts to bring together historical date on the Anglo-Guatemalan Dispute and some of the more recent developments in the continuing effort to solve the problem. It is, in short, a collection of items not previously assembled conveniently. The article is divided into a brief treatment of the historical foundations of the dispute, and up-dated on recent efforts to settle the dispute, and a few concluding remarks.",
+   "notes": "This article attempts to bring together historical date on the Anglo-Guatemalan Dispute and some of the more recent developments in the continuing effort to solve the problem. It is, in short, a collection of items not previously assembled conveniently. The article is divided into a brief treatment of the historical foundations of the dispute, and up-dated on recent efforts to settle the dispute, and a few concluding remarks. Reprint; first published in issue 65 (1984).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22324,7 +22303,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "Reprinted in the September 2001 issue.",
+   "notes": "Reprint; first published in issue 86 (1990).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22363,7 +22342,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "Reprinted in the September 2001 issue.",
+   "notes": "Reprint; first published in issue 89 (December 1991).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22402,7 +22381,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "Reprinted in the September 2001 issue.",
+   "notes": "Reprint; first published in issue 89 (December 1991).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22441,7 +22420,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "This paper argues that economic development in Guatemala, in particular the exploration and exportation of petroleum, was an important factor which helps to account for the Guatemalan Government’s readiness to negotiate the Heads of Agreement, the attempt made in March of 1981 to resolve the long-standing dispute with Britain over Belize. The following will attempt to gather the evidence for this claim by examining the state of affairs in Northern Guatemala from the late 1970s to the early 1980s, and by showing their connection with the topic which surfaced in the Heads of Agreement, the construction of pipelines from Guatemala through Belize. Reprinted in the September 2001 issue.",
+   "notes": "This paper argues that economic development in Guatemala, in particular the exploration and exportation of petroleum, was an important factor which helps to account for the Guatemalan Government’s readiness to negotiate the Heads of Agreement, the attempt made in March of 1981 to resolve the long-standing dispute with Britain over Belize. The following will attempt to gather the evidence for this claim by examining the state of affairs in Northern Guatemala from the late 1970s to the early 1980s, and by showing their connection with the topic which surfaced in the Heads of Agreement, the construction of pipelines from Guatemala through Belize. Reprint; first published in issue 78 (1987).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22480,7 +22459,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "With healthy doses of good fortune, the secret proposal laying before the German Minister to Mexico might reshape the map of Central America. It might also relieve beleaguered German troops on the Western Front. In the desperate summer of 1918, German Minister von Eckhardt had to consider any proposal that could possibly aid the Fatherland’s faltering war effort. Reprinted in the September 2001 issue.",
+   "notes": "With healthy doses of good fortune, the secret proposal laying before the German Minister to Mexico might reshape the map of Central America. It might also relieve beleaguered German troops on the Western Front. In the desperate summer of 1918, German Minister von Eckhardt had to consider any proposal that could possibly aid the Fatherland’s faltering war effort. Reprint; first published in issue 85 (1989).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22519,7 +22498,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "This paper sets out to review developments within Guatemala over the last decade with the aim of providing some informative commentary on developments within Guatemala which could help explain the dramatic turnabout of the entrenched Guatemalan refusal to recognize and independent Belize. Reprinted in the September 2001 issue.",
+   "notes": "This paper sets out to review developments within Guatemala over the last decade with the aim of providing some informative commentary on developments within Guatemala which could help explain the dramatic turnabout of the entrenched Guatemalan refusal to recognize and independent Belize. Reprint; first published in issue 89 (December 1991).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -22640,7 +22619,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprinted in issue 110 (December 2008).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -23424,7 +23403,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprint; first published in issue 88 (June 1991).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -25686,7 +25665,7 @@
   },
   {
    "id": "bzst-110-book-review-book-review-dr-joseph-palacio-editor-the-garifun",
-   "title": "Book Review: Book Review: Dr. Joseph Palacio (Editor). The Garifuna: A Nation Across Borders: Essays in Social Anthropology",
+   "title": "Book Review: Dr. Joseph Palacio (Editor). The Garifuna: A Nation Across Borders: Essays in Social Anthropology",
    "subtitle": "",
    "contributors": [
     {
@@ -25725,7 +25704,7 @@
   },
   {
    "id": "bzst-110-book-review-book-review-dr-joseph-palacio-editor-the-garifun-2",
-   "title": "Book Review: Book Review: Dr. Joseph Palacio (Editor). The Garifuna: A Nation Across Borders: Essays in Social Anthropology",
+   "title": "Book Review: Dr. Joseph Palacio (Editor). The Garifuna: A Nation Across Borders: Essays in Social Anthropology",
    "subtitle": "",
    "contributors": [
     {
@@ -26020,7 +25999,7 @@
    "provenance": [
     "bars-belizean-studies-index"
    ],
-   "notes": "",
+   "notes": "Reprint; first published in issue 97 (September 2001).",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
