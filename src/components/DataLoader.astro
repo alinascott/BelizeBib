@@ -1,14 +1,19 @@
 ---
 interface Props { leaflet?: boolean }
 const { leaflet = false } = Astro.props;
+import { createHash } from 'node:crypto';
+import raw from '../data/bibliography.json';
+import { readFileSync } from 'node:fs';
 const base = import.meta.env.BASE_URL;
+/* fingerprint of the data and script: a new build gets new URLs, so browsers never pair a new page with an old saved copy */
+const v = createHash('sha1').update(JSON.stringify(raw)).update(readFileSync('public/core.js')).digest('hex').slice(0, 10);
 ---
 {leaflet && <script src={`${base}vendor/leaflet/leaflet.js`} is:inline></script>}
 {leaflet && <script src={`${base}vendor/leaflet/leaflet.markercluster.js`} is:inline></script>}
-<script is:inline define:vars={{ base }}>
-  fetch(base + 'data.json').then(function (r) { return r.json(); }).then(function (d) {
+<script is:inline define:vars={{ base, v }}>
+  fetch(base + 'data.json?v=' + v).then(function (r) { return r.json(); }).then(function (d) {
     window.BIB_DATA = d; window.BIB_BASE = base;
-    var s = document.createElement('script'); s.src = base + 'core.js';
+    var s = document.createElement('script'); s.src = base + 'core.js?v=' + v;
     s.onload = function () { Bib.init(); };
     document.body.appendChild(s);
   });
