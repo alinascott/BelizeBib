@@ -26982,6 +26982,313 @@
    "issue": "",
    "month": "",
    "held_at": ""
+  },
+  {
+   "id": "betrayal-life-at-the-heart-of-the-pup",
+   "title": "Betrayal",
+   "subtitle": "Life at the Heart of the PUP",
+   "contributors": [
+    {
+     "name": "Godfrey P. Smith",
+     "role": "author"
+    }
+   ],
+   "year": 2026,
+   "year_display": "2026",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Memoir / Biography",
+   "keywords": [
+    "PUP",
+    "People's United Party",
+    "Said Musa",
+    "G7",
+    "politics"
+   ],
+   "isbn": "",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Political memoir of the author's years in the PUP and the Musa administration. Launched 17 December 2026 at Cork Street Whiskey Bar, Belize City. Publisher, ISBN and pages not yet confirmed.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "george-price-a-life-revealed",
+   "title": "George Price: A Life Revealed",
+   "subtitle": "The Authorized Biography",
+   "contributors": [
+    {
+     "name": "Godfrey P. Smith",
+     "role": "author"
+    }
+   ],
+   "year": 2011,
+   "year_display": "2011",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Ian Randle Publishers",
+   "place": "Kingston, Jamaica",
+   "languages": [
+    "English"
+   ],
+   "genre": "Memoir / Biography",
+   "keywords": [
+    "George Price",
+    "PUP",
+    "independence",
+    "biography"
+   ],
+   "isbn": "978-976-637-592-8",
+   "pages": 362,
+   "links": [
+    {
+     "label": "Ian Randle Publishers",
+     "url": "https://ianrandlepublishers.com/product/george-price-a-life-revealed-the-authorized-biography/",
+     "type": "publisher"
+    }
+   ],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Winner, 2012 OCM Bocas Prize for Caribbean Literature (non-fiction). Some booksellers list a 2012 paperback of 323 pages.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "michael-manley-the-biography",
+   "title": "Michael Manley",
+   "subtitle": "The Biography",
+   "contributors": [
+    {
+     "name": "Godfrey P. Smith",
+     "role": "author"
+    }
+   ],
+   "year": 2016,
+   "year_display": "2016",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Ian Randle Publishers",
+   "place": "Kingston, Jamaica",
+   "languages": [
+    "English"
+   ],
+   "genre": "Memoir / Biography",
+   "keywords": [
+    "Michael Manley",
+    "Jamaica",
+    "Caribbean politics",
+    "biography"
+   ],
+   "isbn": "978-976-637-922-3",
+   "pages": 442,
+   "links": [
+    {
+     "label": "Ian Randle Publishers",
+     "url": "https://ianrandlepublishers.com/product/michael-manley-the-biography/",
+     "type": "publisher"
+    }
+   ],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Hardback. Biography of the former Prime Minister of Jamaica by a Belizean author.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "the-assassination-of-maurice-bishop",
+   "title": "The Assassination of Maurice Bishop",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Godfrey P. Smith",
+     "role": "author"
+    }
+   ],
+   "year": 2020,
+   "year_display": "2020",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Ian Randle Publishers",
+   "place": "Kingston, Jamaica",
+   "languages": [
+    "English"
+   ],
+   "genre": "History",
+   "keywords": [
+    "Maurice Bishop",
+    "Grenada",
+    "Grenada Revolution",
+    "Caribbean politics"
+   ],
+   "isbn": "978-976-8286-23-9",
+   "pages": 226,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Paperback. Account of the 1983 killing of Grenada's prime minister, based on interviews with survivors.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "belize-a-caribbean-nation-in-central-america",
+   "title": "Belize: A Caribbean Nation in Central America",
+   "subtitle": "Selected Speeches of Said Musa",
+   "contributors": [
+    {
+     "name": "Said Musa",
+     "role": "author"
+    },
+    {
+     "name": "Godfrey P. Smith",
+     "role": "editor"
+    }
+   ],
+   "year": 2005,
+   "year_display": "2005",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Ian Randle Publishers",
+   "place": "Kingston, Jamaica",
+   "languages": [
+    "English"
+   ],
+   "genre": "Politics",
+   "keywords": [
+    "Said Musa",
+    "speeches",
+    "PUP"
+   ],
+   "isbn": "978-976-637-216-3",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Speeches delivered by Said Musa as Prime Minister. Page count not given: sellers list both 343 and 376 pages.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "malice-towards-none",
+   "title": "Malice Towards None",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Said Musa",
+     "role": "author"
+    }
+   ],
+   "year": 2009,
+   "year_display": "2009",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Memoir / Biography",
+   "keywords": [
+    "Said Musa",
+    "PUP",
+    "politics",
+    "memoir"
+   ],
+   "isbn": "",
+   "pages": 207,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Political memoir, launched September 2009 on the PUP's 59th anniversary. Publisher and ISBN not yet confirmed.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "the-dean-barrow-story",
+   "title": "The Dean Barrow Story",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Lawrence Vernon",
+     "role": "author"
+    }
+   ],
+   "year": 2024,
+   "year_display": "2024",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Angelus Press",
+   "place": "Belize City",
+   "languages": [
+    "English"
+   ],
+   "genre": "Memoir / Biography",
+   "keywords": [
+    "Dean Barrow",
+    "UDP",
+    "prime minister",
+    "biography"
+   ],
+   "isbn": "",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Unofficial biography of Belize's fourth prime minister, Dean Barrow, launched 24 July 2024.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": {
+    "name": "Belize City",
+    "lat": 17.5,
+    "lng": -88.2
+   },
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
   }
  ]
 }
