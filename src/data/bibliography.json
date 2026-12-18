@@ -27289,6 +27289,52 @@
    "issue": "",
    "month": "",
    "held_at": ""
+  },
+  {
+   "id": "music-history-of-belize-1718-1985",
+   "title": "Music History of Belize 1718–1985",
+   "subtitle": "From Brukdown to Punta Rock",
+   "contributors": [
+    {
+     "name": "Derrick Straughan",
+     "role": "author"
+    }
+   ],
+   "year": 2026,
+   "year_display": "2026",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Derrick Straughan",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "History",
+   "keywords": [
+    "music",
+    "brukdown",
+    "punta rock"
+   ],
+   "isbn": "9798295838392",
+   "pages": 252,
+   "links": [
+    {
+     "label": "Amazon",
+     "url": "https://www.amazon.com/dp/B0GYGKB4DH",
+     "type": "purchase"
+    }
+   ],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Published April 2026. 9 x 6 x 0.63 in.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
   }
  ]
 }
