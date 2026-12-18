@@ -2,7 +2,7 @@
  "schema_version": 1,
  "title": "Belizean Authors Bibliography",
  "curator": "Alina I. Scott",
- "version_date": "2026-12-17",
+ "version_date": "2026-12-18",
  "genres": [
   "Conference proceedings",
   "Bibliography",
@@ -26837,6 +26837,146 @@
     "name": "Benque Viejo del Carmen",
     "lat": 17.07,
     "lng": -89.14
+   },
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "the-cacao-coloring-book",
+   "title": "The Cacao Coloring Book",
+   "subtitle": "An Incomplete Compendium of Agricultural, Botanical, and Historical Notes Concerning Cacao",
+   "contributors": [
+    {
+     "name": "Dawn Dean",
+     "role": "author"
+    },
+    {
+     "name": "Dawn Dean",
+     "role": "illustrator"
+    }
+   ],
+   "year": null,
+   "year_display": "",
+   "year_certainty": "unknown",
+   "edition": "",
+   "publisher": "",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Other",
+   "keywords": [
+    "cacao",
+    "chocolate",
+    "agriculture",
+    "botany",
+    "Maya",
+    "Toledo District",
+    "coloring book"
+   ],
+   "isbn": "",
+   "pages": 22,
+   "links": [
+    {
+     "label": "Dandelion Chocolate",
+     "url": "https://www.dandelionchocolate.com/products/cacao-coloring-book",
+     "type": "purchase"
+    }
+   ],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Hand-drawn coloring book with notes on cacao growing and history, made in southern Belize. 10 x 14 in. Sold by Dandelion Chocolate (San Francisco); publisher and date not stated.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "gardening-in-southern-belize",
+   "title": "Gardening in Southern Belize",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Dawn Dean",
+     "role": "author"
+    }
+   ],
+   "year": null,
+   "year_display": "",
+   "year_certainty": "unknown",
+   "edition": "",
+   "publisher": "",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Other",
+   "keywords": [
+    "gardening",
+    "agriculture",
+    "Toledo District"
+   ],
+   "isbn": "",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Practical gardening guide for southern Belize. Publisher, date and pages not yet confirmed. Author is a farmer in Barranco Village, Toledo District.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "broken-dreams",
+   "title": "Broken Dreams",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Gerardo Baltazar",
+     "role": "author"
+    }
+   ],
+   "year": null,
+   "year_display": "",
+   "year_certainty": "unknown",
+   "edition": "",
+   "publisher": "",
+   "place": "Punta Gorda",
+   "languages": [
+    "English"
+   ],
+   "genre": "Other",
+   "keywords": [],
+   "isbn": "",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Author described as an educator and community activist. Publication details not yet verified; corrections welcome.",
+   "annotation": "",
+   "places_about": [
+    {
+     "name": "Punta Gorda",
+     "lat": 16.1,
+     "lng": -88.81
+    }
+   ],
+   "publication_coords": {
+    "name": "Punta Gorda",
+    "lat": 16.1,
+    "lng": -88.81
    },
    "journal": "",
    "issue": "",
