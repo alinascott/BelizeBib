@@ -2,7 +2,7 @@
  "schema_version": 1,
  "title": "Belizean Authors Bibliography",
  "curator": "Alina I. Scott",
- "version_date": "2026-12-18",
+ "version_date": "2026-12-24",
  "genres": [
   "Conference proceedings",
   "Bibliography",
@@ -8847,7 +8847,7 @@
   },
   {
    "id": "the-belizean-creole",
-   "title": "The Belizean Creole",
+   "title": "The Belize Creole",
    "subtitle": "",
    "contributors": [
     {
@@ -8855,22 +8855,27 @@
      "role": "author"
     }
    ],
-   "year": null,
-   "year_display": "",
-   "year_certainty": "unknown",
+   "year": 1995,
+   "year_display": "c. 1995",
+   "year_certainty": "circa",
    "edition": "",
    "publisher": "Belizean Heritage Publishers",
    "place": "Belize City",
-   "languages": [],
-   "genre": "",
-   "keywords": [],
+   "languages": [
+    "English"
+   ],
+   "genre": "History",
+   "keywords": [
+    "Creole",
+    "Culture"
+   ],
    "isbn": "",
    "pages": null,
    "links": [],
    "provenance": [
     "curator"
    ],
-   "notes": "",
+   "notes": "Printed by Benex Press. Copyright \"Dept. of Patriotism & Ernest Vernon.\" No date is printed; the text refers to 1995.",
    "annotation": "",
    "places_about": [],
    "publication_coords": {
@@ -26324,7 +26329,7 @@
   {
    "id": "memories-dreams-and-nightmares-vol-2",
    "title": "Memories, Dreams and Nightmares, Vol. 2",
-   "subtitle": "",
+   "subtitle": "A Short Story Anthology by Belizean Women Writers",
    "contributors": [
     {
      "name": "Gay Wilentz",
@@ -26335,7 +26340,7 @@
      "role": "author"
     },
     {
-     "name": "Jessie Nunez Castillo",
+     "name": "Jessie Nuñez Castillo",
      "role": "author"
     },
     {
@@ -26410,7 +26415,7 @@
    "provenance": [
     "cubola"
    ],
-   "notes": "1st ed. February 2005; 2nd ed. 2008, 164 pp.",
+   "notes": "Belizean Writers Series, Book 6. 1st ed. February 2005; 2nd ed. 2008, 164 pp.",
    "annotation": "",
    "places_about": [],
    "publication_coords": {
@@ -26800,7 +26805,7 @@
   {
    "id": "the-land-of-the-night-sun",
    "title": "The Land of the Night Sun",
-   "subtitle": "",
+   "subtitle": "Book One of The Jade Necklace",
    "contributors": [
     {
      "name": "Ian Gibson",
@@ -26818,7 +26823,7 @@
    ],
    "genre": "Fiction",
    "keywords": [],
-   "isbn": "",
+   "isbn": "978-976-8161-82-6",
    "pages": 304,
    "links": [
     {
@@ -26830,7 +26835,7 @@
    "provenance": [
     "cubola"
    ],
-   "notes": "",
+   "notes": "First edition December 2024. For readers aged 10 to 14. The cover credits the author as I. S. Gibson.",
    "annotation": "",
    "places_about": [],
    "publication_coords": {
@@ -26997,7 +27002,7 @@
    "year_display": "2026",
    "year_certainty": "exact",
    "edition": "",
-   "publisher": "",
+   "publisher": "Printer's Devil",
    "place": "",
    "languages": [
     "English"
@@ -27010,13 +27015,19 @@
     "G7",
     "politics"
    ],
-   "isbn": "",
+   "isbn": "979-8-1621-3228-8",
    "pages": null,
-   "links": [],
+   "links": [
+    {
+     "label": "Amazon",
+     "url": "https://www.amazon.com/Betrayal-Life-at-Heart-PUP/dp/B0HQZFXVH5",
+     "type": "purchase"
+    }
+   ],
    "provenance": [
     "curator"
    ],
-   "notes": "Political memoir of the author's years in the PUP and the Musa administration. Launched 17 December 2026 at Cork Street Whiskey Bar, Belize City. Publisher, ISBN and pages not yet confirmed.",
+   "notes": "Political memoir of the author's years in the PUP and the Musa administration. Launched 17 December 2026 at Cork Street Whiskey Bar, Belize City. Belize copies printed by Angelus Press. ISBN is from the Amazon listing, which also names Norman Smith and Manuel Daza without stating their roles. Page count not yet confirmed.",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
@@ -27328,6 +27339,216 @@
     "curator"
    ],
    "notes": "Published April 2026. 9 x 6 x 0.63 in.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "mahogany-whispers",
+   "title": "Mahogany Whispers",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Ritamae Hyde",
+     "role": "author"
+    }
+   ],
+   "year": 2010,
+   "year_display": "2010",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Ramos Publishing",
+   "place": "Belize City",
+   "languages": [
+    "English"
+   ],
+   "genre": "Poetry",
+   "keywords": [
+    "mahogany",
+    "history"
+   ],
+   "isbn": "978-976-95180-4-9",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "The back cover prints the ISBN as 978-976-95180-34-9, which has one digit too many; the ISBN given here is the EAN printed below it.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": {
+    "name": "Belize City",
+    "lat": 17.5,
+    "lng": -88.2
+   },
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "generation-x",
+   "title": "Generation X",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Leroy \"The Grandmaster\" Young",
+     "role": "author"
+    }
+   ],
+   "year": 2000,
+   "year_display": "2000",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Poetry",
+   "keywords": [
+    "Spoken word"
+   ],
+   "isbn": "",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Poetry collection. Publisher not yet confirmed.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "artist-confessions",
+   "title": "Artist Confessions",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Angela Gegg",
+     "role": "author"
+    }
+   ],
+   "year": 2009,
+   "year_display": "2009",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Proshka Productions",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Poetry",
+   "keywords": [
+    "Art"
+   ],
+   "isbn": "978-976-95226-0-2",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Art and poetry book in seven chapters, released with the author's 2009 exhibition \"Impulse.\"",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "spirit-fire-light",
+   "title": "Spirit Fire Light",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Sean Taegar",
+     "role": "author"
+    },
+    {
+     "name": "Yasser Musa",
+     "role": "contributor"
+    },
+    {
+     "name": "Corinth Morter-Lewis",
+     "role": "contributor"
+    }
+   ],
+   "year": 2020,
+   "year_display": "2020",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Self-published",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Poetry",
+   "keywords": [],
+   "isbn": "978-976-8264-08-4",
+   "pages": null,
+   "links": [
+    {
+     "label": "Amazon",
+     "url": "https://www.amazon.ca/Spirit-Fire-Light-Sean-Taegar/dp/976826408X",
+     "type": "purchase"
+    },
+    {
+     "label": "Amandala",
+     "url": "https://amandala.com.bz/news/sean-taegar-publishes-spirit-fire-light-an-extended-poem/",
+     "type": "review / article"
+    }
+   ],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "A single extended poem in 23 books, more than 600 pages. Launched 22 February 2020. Preface by Yasser Musa; afterword by Corinth Morter-Lewis.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
+  },
+  {
+   "id": "all-about-lawful-affairs",
+   "title": "All About Lawful Affairs!",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Edward Robert Broaster",
+     "role": "author"
+    }
+   ],
+   "year": 2007,
+   "year_display": "2007",
+   "year_certainty": "exact",
+   "edition": "",
+   "publisher": "Brasta Productions",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Short stories",
+   "keywords": [],
+   "isbn": "",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Short stories about exploitation in romantic relationships. OCLC 435967869.",
    "annotation": "",
    "places_about": [],
    "publication_coords": null,
