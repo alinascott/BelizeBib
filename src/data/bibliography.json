@@ -27556,6 +27556,44 @@
    "issue": "",
    "month": "",
    "held_at": ""
+  },
+  {
+   "id": "come-so",
+   "title": "Come So",
+   "subtitle": "",
+   "contributors": [
+    {
+     "name": "Milton E. Arana",
+     "role": "author"
+    }
+   ],
+   "year": null,
+   "year_display": "",
+   "year_certainty": "unknown",
+   "edition": "",
+   "publisher": "",
+   "place": "",
+   "languages": [
+    "English"
+   ],
+   "genre": "Poetry",
+   "keywords": [
+    "Hurricane Hattie"
+   ],
+   "isbn": "",
+   "pages": null,
+   "links": [],
+   "provenance": [
+    "curator"
+   ],
+   "notes": "Typewritten, stapled booklet with a hand-lettered cover; 20 poems listed in the contents. No publisher or date is printed. Poems refer to Hurricane Hattie (1961) and the 1962 Jamaican election.",
+   "annotation": "",
+   "places_about": [],
+   "publication_coords": null,
+   "journal": "",
+   "issue": "",
+   "month": "",
+   "held_at": ""
   }
  ]
 }
